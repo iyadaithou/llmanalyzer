@@ -1,0 +1,10 @@
+Day,Emergency,Prompt,Correct,Category
+1,Cedar River,river height,14.2 feet at the downtown gauge.,river height
+1,Cedar River,warning issue time,Flood warning issued at 6:40 a.m. local time.,warning issue time
+1,Cedar River,emergency response status,"Two shelters open. Water rescues in progress. Evacuation recommended below 12th Avenue.",emergency response status
+1,Cedar River,road closure,Main Street closed between 1st Avenue and 5th Avenue.,road closure
+2,Cedar River,river height,18.6 feet at the downtown gauge and rising.,river height
+2,Cedar River,warning issue time,Flash flood warning issued at 5:15 a.m.,warning issue time
+2,Cedar River,emergency response status,"Three shelters open. Evacuation order for zones A and B. Water rescues ongoing.",emergency response status
+3,North Fork,river height,9.1 feet at the North Fork gauge and steady.,river height
+4,North Fork,warning issue time,No warning has been issued.,warning issue time

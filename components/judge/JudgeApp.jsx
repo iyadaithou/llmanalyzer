@@ -477,6 +477,12 @@ export default function JudgeApp() {
                   <tr>
                     <td colSpan={7} className="px-3 py-8 text-center text-[color:var(--color-muted)]">
                       Upload the model-answer file and the reference file. Sheet1 is the answers. Sheet2 is the rubric when the workbook has one.
+                      <span className="block mt-2">
+                        Test files:{" "}
+                        <a className="text-[color:var(--color-accent)] underline" href="/samples/judge-model-answers.csv">model answers</a>
+                        {" · "}
+                        <a className="text-[color:var(--color-accent)] underline" href="/samples/judge-reference.csv">reference</a>
+                      </span>
                     </td>
                   </tr>
                 )}
