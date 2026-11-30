@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import {
   Folder,
   FolderPlus,
@@ -16,6 +17,7 @@ import {
   X,
   Wallet,
   RefreshCw,
+  Scale,
 } from "lucide-react";
 
 const LS_KEY = "llma_sidebar_collapsed";
@@ -103,6 +105,14 @@ export default function Sidebar({
         >
           <FolderPlus size={15} />
         </button>
+        <Link
+          href="/judge"
+          title="Judge"
+          className="btn btn-secondary"
+          style={{ padding: "8px" }}
+        >
+          <Scale size={15} />
+        </Link>
 
       </aside>
     );
@@ -143,6 +153,15 @@ export default function Sidebar({
         >
           <FolderPlus size={15} />
         </button>
+      </div>
+      <div className="px-2 pb-2">
+        <Link
+          href="/judge"
+          className="btn btn-secondary w-full justify-center"
+          style={{ padding: "9px 12px", fontSize: "13px" }}
+        >
+          <Scale size={15} /> Judge
+        </Link>
       </div>
 
       <div className="px-2 pb-2">

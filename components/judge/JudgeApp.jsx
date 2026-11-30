@@ -1,0 +1,621 @@
+"use client";
+
+import { useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
+import { Download, Play, Scale, Square } from "lucide-react";
+import {
+  DEFAULT_JUDGE_PROMPT,
+  asJudgeModel,
+  joinSheets,
+  rowsToRubric,
+  suggestColumn,
+  suggestKeys,
+} from "@/lib/judge";
+
+const fieldClass =
+  "w-full text-sm bg-[color:var(--color-panel-2)] border border-[color:var(--color-border)] rounded-md px-2.5 py-1.5 outline-none focus:border-[color:var(--color-accent)]";
+
+export default function JudgeApp() {
+  const [models, setModels] = useState([]);
+  const [runs, setRuns] = useState([]);
+  const [name, setName] = useState("");
+  const [judgeModel, setJudgeModel] = useState("");
+  const [prompt, setPrompt] = useState(DEFAULT_JUDGE_PROMPT);
+  const [sampleSize, setSampleSize] = useState(10);
+  const [answerBook, setAnswerBook] = useState(null);
+  const [referenceBook, setReferenceBook] = useState(null);
+  const [answerSheet, setAnswerSheet] = useState("");
+  const [referenceSheet, setReferenceSheet] = useState("");
+  const [rubricSheet, setRubricSheet] = useState("");
+  const [rubric, setRubric] = useState("");
+  const [rubricTouched, setRubricTouched] = useState(false);
+  const [keyPairs, setKeyPairs] = useState([{ answer: "", reference: "" }]);
+  const [answerColumn, setAnswerColumn] = useState("");
+  const [referenceColumn, setReferenceColumn] = useState("");
+  const [categoryColumn, setCategoryColumn] = useState("");
+  const [mappingTouched, setMappingTouched] = useState(false);
+  const [runId, setRunId] = useState(null);
+  const [lockedConfig, setLockedConfig] = useState("");
+  const [savedItems, setSavedItems] = useState(null);
+  const [progress, setProgress] = useState(null);
+  const [busy, setBusy] = useState("");
+  const [error, setError] = useState("");
+  const stopRef = useRef(false);
+
+  useEffect(() => {
+    fetch("/api/models")
+      .then((r) => r.json())
+      .then((body) => {
+        const options = [];
+        const seen = new Set();
+        for (const model of body.models || []) {
+          const id = asJudgeModel(model.id);
+          if (!id || seen.has(id)) continue;
+          seen.add(id);
+          options.push({ id, label: model.label });
+        }
+        setModels(options);
+        setJudgeModel((current) => current || options.find((m) => m.id.includes("claude-sonnet"))?.id || options[0]?.id || "");
+      })
+      .catch(() => setError("Could not load the model list."));
+    refreshRuns();
+  }, []);
+
+  const answerCols = columnsOf(answerBook, answerSheet);
+  const referenceCols = columnsOf(referenceBook, referenceSheet);
+
+  useEffect(() => {
+    if (!answerBook) return;
+    setAnswerSheet(preferSheet(answerBook.sheetNames, "sheet1"));
+    setMappingTouched(false);
+  }, [answerBook]);
+
+  useEffect(() => {
+    if (!referenceBook) return;
+    setReferenceSheet(preferSheet(referenceBook.sheetNames, "sheet1"));
+    const rubricName = referenceBook.sheetNames.find((sheet) => sheet.trim().toLowerCase() === "sheet2") || "";
+    setRubricSheet(rubricName);
+    setRubricTouched(false);
+    setMappingTouched(false);
+  }, [referenceBook]);
+
+  const answerColKey = answerCols.join("\0");
+  const referenceColKey = referenceCols.join("\0");
+  useEffect(() => {
+    if (mappingTouched || !answerColKey || !referenceColKey) return;
+    const answers = answerColKey.split("\0");
+    const references = referenceColKey.split("\0");
+    setKeyPairs(suggestKeys(answers, references));
+    setAnswerColumn(suggestColumn(answers, /answer|response|output|prediction|model/i, answers.at(-1)));
+    setReferenceColumn(suggestColumn(references, /correct|gold|reference|truth|expected|answer/i, references.at(-1)));
+    setCategoryColumn(references.find((col) => /categor|type|variant/i.test(col)) || "");
+  }, [answerColKey, referenceColKey, mappingTouched]);
+
+  useEffect(() => {
+    if (rubricTouched) return;
+    if (!referenceBook || !rubricSheet) {
+      setRubric("");
+      return;
+    }
+    setRubric(rowsToRubric(referenceBook.sheets[rubricSheet] || []));
+  }, [referenceBook, rubricSheet, rubricTouched]);
+
+  const joined = useMemo(() => {
+    if (!answerBook || !referenceBook) return null;
+    return joinSheets({
+      answers: answerBook.sheets[answerSheet] || [],
+      reference: referenceBook.sheets[referenceSheet] || [],
+      keys: keyPairs,
+      answerColumn,
+      referenceColumn,
+      categoryColumn,
+    });
+  }, [answerBook, referenceBook, answerSheet, referenceSheet, keyPairs, answerColumn, referenceColumn, categoryColumn]);
+
+  const sampleLimit = Math.max(1, Number(sampleSize) || 10);
+  const preview = savedItems || (joined?.items || []).slice(0, sampleLimit);
+  const showingSaved = Boolean(savedItems);
+
+  async function onPickFile(file, setter) {
+    if (!file) return;
+    setError("");
+    setRunId(null);
+    setSavedItems(null);
+    setProgress(null);
+    try {
+      setter(await readWorkbook(file));
+    } catch (err) {
+      setError(err?.message || "Could not read that file.");
+    }
+  }
+
+  function touchMapping(updater) {
+    setMappingTouched(true);
+    setRunId(null);
+    setSavedItems(null);
+    updater();
+  }
+
+  async function runScope(scope) {
+    if (!joined?.items?.length && !runId) {
+      setError("Upload both files and check that at least one row joins.");
+      return;
+    }
+    stopRef.current = false;
+    setError("");
+    setBusy(scope);
+    try {
+      let id = runId;
+      let items = savedItems;
+      const config = currentConfig();
+      if (!id || !items || config !== lockedConfig) {
+        if (!joined?.items?.length) throw new Error("Upload both files and check that at least one row joins.");
+        const created = await createRun(joined.items);
+        id = created.id;
+        items = joined.items;
+        setRunId(id);
+        setLockedConfig(config);
+        setSavedItems(items);
+        await refreshRuns();
+      }
+      let budget = scope === "failed" ? Math.max(progress?.failed || 0, 1) : 100000;
+      while (!stopRef.current && budget > 0) {
+        const step = await postJson(`/api/judge/runs/${id}/grade`, { scope, limit: 2 });
+        const gradedCount = step.graded?.length || 0;
+        if (!gradedCount) break;
+        budget -= gradedCount;
+        setProgress(step);
+        setSavedItems((current) => mergeGrades(current || items, step.graded));
+        const left = scope === "sample" ? step.sampleRemaining : step.remaining;
+        if (scope !== "failed" && left === 0) break;
+      }
+      await refreshRuns();
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setBusy("");
+    }
+  }
+
+  async function createRun(items) {
+    const runBody = await postJson("/api/judge/runs", {
+      name: name.trim() || defaultRunName(answerBook, referenceBook),
+      judge_model: judgeModel,
+      prompt_template: prompt,
+      rubric_text: rubric,
+      sample_size: Math.max(1, Number(sampleSize) || 10),
+      answer_filename: answerBook?.filename,
+      reference_filename: referenceBook?.filename,
+      key_columns: keyPairs,
+      answer_column: answerColumn,
+      reference_column: referenceColumn,
+      category_column: categoryColumn || null,
+    });
+    for (let i = 0; i < items.length; i += 200) {
+      await postJson(`/api/judge/runs/${runBody.run.id}/items`, { items: items.slice(i, i + 200) });
+    }
+    return runBody.run;
+  }
+
+  async function openRun(id) {
+    setError("");
+    setBusy("load");
+    try {
+      const body = await postJson(`/api/judge/runs/${id}`, null, "GET");
+      setRunId(body.run.id);
+      setLockedConfig(JSON.stringify({
+        prompt: body.run.prompt_template || DEFAULT_JUDGE_PROMPT,
+        judgeModel: body.run.judge_model || "",
+        rubric: body.run.rubric_text || "",
+        sampleSize: body.run.sample_size || 10,
+        keyPairs: body.run.key_columns || [],
+        answerColumn: body.run.answer_column || "",
+        referenceColumn: body.run.reference_column || "",
+        categoryColumn: body.run.category_column || "",
+      }));
+      setName(body.run.name || "");
+      setJudgeModel(body.run.judge_model || "");
+      setPrompt(body.run.prompt_template || DEFAULT_JUDGE_PROMPT);
+      setSampleSize(body.run.sample_size || 10);
+      setRubric(body.run.rubric_text || "");
+      setRubricTouched(true);
+      setMappingTouched(true);
+      setKeyPairs(body.run.key_columns?.length ? body.run.key_columns : [{ answer: "", reference: "" }]);
+      setAnswerColumn(body.run.answer_column || "");
+      setReferenceColumn(body.run.reference_column || "");
+      setCategoryColumn(body.run.category_column || "");
+      setSavedItems(body.items || []);
+      setProgress({
+        total: body.items?.length || 0,
+        remaining: (body.items || []).filter((item) => !item.judged_at).length,
+        sampleRemaining: (body.items || []).filter((item) => item.in_sample && !item.judged_at).length,
+        failed: (body.items || []).filter((item) => item.error).length,
+        status: body.run.status,
+      });
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setBusy("");
+    }
+  }
+
+  function currentConfig() {
+    return JSON.stringify({
+      prompt,
+      judgeModel,
+      rubric,
+      sampleSize: Math.max(1, Number(sampleSize) || 10),
+      keyPairs,
+      answerColumn,
+      referenceColumn,
+      categoryColumn,
+    });
+  }
+
+  function resetRun() {
+    stopRef.current = true;
+    setRunId(null);
+    setLockedConfig("");
+    setSavedItems(null);
+    setProgress(null);
+    setName("");
+    setPrompt(DEFAULT_JUDGE_PROMPT);
+    setRubricTouched(false);
+    setError("");
+  }
+
+  async function download(format) {
+    if (!runId) return;
+    const response = await fetch(`/api/judge/runs/${runId}/export?format=${format}`);
+    if (!response.ok) {
+      const body = await response.json().catch(() => ({}));
+      setError(body.error || "Export failed.");
+      return;
+    }
+    const blob = await response.blob();
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = `judge-run.${format === "json" ? "json" : "csv"}`;
+    link.click();
+    URL.revokeObjectURL(link.href);
+  }
+
+  const sampleCount = Math.min(joined?.items?.length || savedItems?.length || 0, sampleLimit);
+
+  return (
+    <div className="h-screen flex flex-col bg-[color:var(--color-bg)]">
+      <header className="h-14 shrink-0 flex items-center justify-between gap-3 px-4 border-b border-[color:var(--color-border)] bg-[color:var(--color-panel)]">
+        <div className="flex items-center gap-3 min-w-0">
+          <div className="w-6 h-6 rounded-md bg-gradient-to-br from-[color:var(--color-accent)] to-[color:var(--color-accent-2)] shrink-0" />
+          <div className="min-w-0">
+            <div className="font-semibold text-sm tracking-tight flex items-center gap-1.5">
+              <Scale size={14} /> Judge
+            </div>
+            <div className="text-[11px] text-[color:var(--color-muted)] truncate">
+              Score model answers against a reference sheet
+            </div>
+          </div>
+        </div>
+        <div className="flex items-center gap-2">
+          <button onClick={resetRun} className="btn btn-secondary">New judge run</button>
+          <Link href="/" className="btn btn-ghost">Sessions</Link>
+        </div>
+      </header>
+
+      <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-[380px_minmax(0,1fr)]">
+        <aside className="overflow-y-auto border-b lg:border-b-0 lg:border-r border-[color:var(--color-border)] bg-[color:var(--color-panel)] p-4 space-y-4">
+          {runs.length > 0 && (
+            <label className="block">
+              <span className="block text-xs font-medium mb-1.5">Previous runs</span>
+              <select className={fieldClass} value={runId || ""} onChange={(e) => e.target.value && openRun(e.target.value)}>
+                <option value="">Select a saved run</option>
+                {runs.map((run) => (
+                  <option key={run.id} value={run.id}>
+                    {run.name} · {run.status}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
+
+          <label className="block">
+            <span className="block text-xs font-medium mb-1.5">Run name</span>
+            <input className={fieldClass} value={name} onChange={(e) => setName(e.target.value)} placeholder="River heights, day 3" />
+          </label>
+
+          <label className="block">
+            <span className="block text-xs font-medium mb-1.5">Judge model</span>
+            <select className={fieldClass} value={judgeModel} onChange={(e) => setJudgeModel(e.target.value)}>
+              {models.map((model) => (
+                <option key={model.id} value={model.id}>{model.label}</option>
+              ))}
+            </select>
+            <p className="text-[11px] text-[color:var(--color-muted)] mt-1">Web search is off. The judge only sees the two sheets.</p>
+          </label>
+
+          <label className="block">
+            <span className="block text-xs font-medium mb-1.5">Judge prompt</span>
+            <textarea
+              className={`${fieldClass} min-h-40 font-mono text-[12px] leading-relaxed`}
+              value={prompt}
+              onChange={(e) => setPrompt(e.target.value)}
+            />
+            <p className="text-[11px] text-[color:var(--color-muted)] mt-1">
+              Keep {"{{answer}}"}, {"{{reference}}"}, {"{{category}}"}, {"{{keys}}"}, and {"{{rubric}}"}.
+            </p>
+          </label>
+
+          <label className="block">
+            <span className="block text-xs font-medium mb-1.5">Sample size</span>
+            <input
+              type="number"
+              min={1}
+              max={200}
+              className={fieldClass}
+              value={sampleSize}
+              onChange={(e) => setSampleSize(e.target.value)}
+            />
+          </label>
+
+          <FileSlot label="Model answers" book={answerBook} onFile={(file) => onPickFile(file, setAnswerBook)} />
+          <FileSlot label="Reference answers" book={referenceBook} onFile={(file) => onPickFile(file, setReferenceBook)} />
+
+          {answerBook && (
+            <SheetSelect label="Answers sheet" names={answerBook.sheetNames} value={answerSheet} onChange={setAnswerSheet} />
+          )}
+          {referenceBook && (
+            <>
+              <SheetSelect label="Reference sheet" names={referenceBook.sheetNames} value={referenceSheet} onChange={setReferenceSheet} />
+              <SheetSelect
+                label="Rubric sheet"
+                names={["", ...referenceBook.sheetNames]}
+                value={rubricSheet}
+                onChange={(value) => {
+                  setRubricTouched(false);
+                  setRubricSheet(value);
+                }}
+                blankLabel="No rubric sheet"
+              />
+            </>
+          )}
+
+          {answerCols.length > 0 && referenceCols.length > 0 && (
+            <div className="space-y-2">
+              <div className="text-xs font-medium">Join keys</div>
+              {keyPairs.map((pair, index) => (
+                <div key={index} className="grid grid-cols-2 gap-2">
+                  <select className={fieldClass} value={pair.answer} onChange={(e) => touchMapping(() => setKeyPairs(replacePair(keyPairs, index, "answer", e.target.value)))}>
+                    {answerCols.map((col) => <option key={col}>{col}</option>)}
+                  </select>
+                  <select className={fieldClass} value={pair.reference} onChange={(e) => touchMapping(() => setKeyPairs(replacePair(keyPairs, index, "reference", e.target.value)))}>
+                    {referenceCols.map((col) => <option key={col}>{col}</option>)}
+                  </select>
+                </div>
+              ))}
+              <button
+                className="btn btn-ghost"
+                onClick={() => touchMapping(() => setKeyPairs([...keyPairs, { answer: answerCols[0], reference: referenceCols[0] }]))}
+              >
+                Add key
+              </button>
+              <ColumnSelect label="Model answer column" cols={answerCols} value={answerColumn} onChange={(value) => touchMapping(() => setAnswerColumn(value))} />
+              <ColumnSelect label="Reference answer column" cols={referenceCols} value={referenceColumn} onChange={(value) => touchMapping(() => setReferenceColumn(value))} />
+              <ColumnSelect label="Category column" cols={["", ...referenceCols]} value={categoryColumn} onChange={(value) => touchMapping(() => setCategoryColumn(value))} blankLabel="None" />
+            </div>
+          )}
+
+          <label className="block">
+            <span className="block text-xs font-medium mb-1.5">Rubric text</span>
+            <textarea
+              className={`${fieldClass} min-h-24 text-[12px]`}
+              value={rubric}
+              onChange={(e) => {
+                setRubricTouched(true);
+                setRubric(e.target.value);
+              }}
+              placeholder="Filled from Sheet2 when that sheet exists. Edit it before running."
+            />
+          </label>
+        </aside>
+
+        <main className="min-h-0 overflow-y-auto p-4">
+          {error && (
+            <div className="mb-3 rounded-md border border-[color:var(--color-danger)] bg-[color:var(--color-danger-soft)] px-3 py-2 text-sm">
+              {error}
+            </div>
+          )}
+
+          {joined && (
+            <div className="mb-3 flex flex-wrap items-center gap-2 text-sm">
+              <Stat label="Joined" value={joined.items.length} />
+              <Stat label="Answers with no reference" value={joined.unmatchedAnswers} warn={joined.unmatchedAnswers > 0} />
+              <Stat label="Reference rows unused" value={joined.unmatchedReference} warn={joined.unmatchedReference > 0} />
+            </div>
+          )}
+
+          <div className="mb-3 flex flex-wrap items-center gap-2">
+            <button className="btn btn-primary" disabled={Boolean(busy) || !joined?.items?.length} onClick={() => runScope("sample")}>
+              <Play size={14} /> {busy === "sample" ? "Judging sample…" : `Run sample (${sampleCount})`}
+            </button>
+            <button className="btn btn-secondary" disabled={Boolean(busy) || !runId} onClick={() => runScope("all")}>
+              <Play size={14} /> {busy === "all" ? "Judging the rest…" : "Run the rest"}
+            </button>
+            <button className="btn btn-secondary" disabled={Boolean(busy) || !progress?.failed} onClick={() => runScope("failed")}>
+              Retry failed
+            </button>
+            {busy && (
+              <button className="btn btn-ghost" onClick={() => { stopRef.current = true; }}>
+                <Square size={13} /> Stop
+              </button>
+            )}
+            <button className="btn btn-secondary" disabled={!runId} onClick={() => download("csv")}>
+              <Download size={14} /> CSV
+            </button>
+            <button className="btn btn-secondary" disabled={!runId} onClick={() => download("json")}>
+              <Download size={14} /> JSON
+            </button>
+            {progress && (
+              <span className="text-xs text-[color:var(--color-muted)]">
+                {progress.total - progress.remaining} / {progress.total} judged
+                {progress.failed ? ` · ${progress.failed} failed` : ""}
+                {progress.status ? ` · ${progress.status}` : ""}
+              </span>
+            )}
+          </div>
+
+          <div className="overflow-x-auto rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-panel)]">
+            <table className="w-full text-left text-sm border-collapse">
+              <thead className="bg-[color:var(--color-panel-2)] text-xs text-[color:var(--color-muted)]">
+                <tr>
+                  {["#", "Keys", "Category", "Model answer", "Reference", "Score", "Reason"].map((heading) => (
+                    <th key={heading} className="px-3 py-2 font-medium border-b border-[color:var(--color-border)]">{heading}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {preview.length === 0 && (
+                  <tr>
+                    <td colSpan={7} className="px-3 py-8 text-center text-[color:var(--color-muted)]">
+                      Upload the model-answer file and the reference file. Sheet1 is the answers. Sheet2 is the rubric when the workbook has one.
+                    </td>
+                  </tr>
+                )}
+                {preview.map((item) => (
+                  <tr key={item.row_index} className="align-top">
+                    <td className="px-3 py-2 border-b border-[color:var(--color-border)] text-[color:var(--color-muted)]">{item.row_index + 1}</td>
+                    <td className="px-3 py-2 border-b border-[color:var(--color-border)] whitespace-nowrap">{formatKeys(item.keys)}</td>
+                    <td className="px-3 py-2 border-b border-[color:var(--color-border)]">{item.category || "—"}</td>
+                    <td className="px-3 py-2 border-b border-[color:var(--color-border)] max-w-xs" title={item.model_answer}>{clip(item.model_answer)}</td>
+                    <td className="px-3 py-2 border-b border-[color:var(--color-border)] max-w-xs" title={item.reference_answer}>{clip(item.reference_answer)}</td>
+                    <td className="px-3 py-2 border-b border-[color:var(--color-border)] whitespace-nowrap">
+                      {item.error ? <span className="text-[color:var(--color-danger)]">failed</span> : item.label || (item.score ?? "—")}
+                      {item.score != null && item.label ? ` (${item.score})` : ""}
+                    </td>
+                    <td className="px-3 py-2 border-b border-[color:var(--color-border)] max-w-sm" title={item.reason || item.error}>{clip(item.reason || item.error || "")}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {!showingSaved && joined?.items?.length > preview.length && (
+            <p className="mt-2 text-xs text-[color:var(--color-muted)]">
+              Showing the first {preview.length} joined rows. Run the rest scores every joined row, not only this sample.
+            </p>
+          )}
+        </main>
+      </div>
+    </div>
+  );
+
+  async function refreshRuns() {
+    const response = await fetch("/api/judge/runs");
+    const body = await response.json().catch(() => ({}));
+    if (response.ok) setRuns(body.runs || []);
+  }
+}
+
+function FileSlot({ label, book, onFile }) {
+  return (
+    <label className="block">
+      <span className="block text-xs font-medium mb-1.5">{label}</span>
+      <input
+        type="file"
+        accept=".csv,.tsv,.xlsx,.xls"
+        className="block w-full text-xs"
+        onChange={(e) => onFile(e.target.files?.[0])}
+      />
+      {book && <span className="block text-[11px] text-[color:var(--color-muted)] mt-1">{book.filename}</span>}
+    </label>
+  );
+}
+
+function SheetSelect({ label, names, value, onChange, blankLabel }) {
+  return (
+    <label className="block">
+      <span className="block text-xs font-medium mb-1.5">{label}</span>
+      <select className={fieldClass} value={value} onChange={(e) => onChange(e.target.value)}>
+        {names.map((name) => <option key={name || "blank"} value={name}>{name || blankLabel}</option>)}
+      </select>
+    </label>
+  );
+}
+
+function ColumnSelect({ label, cols, value, onChange, blankLabel }) {
+  return (
+    <label className="block">
+      <span className="block text-xs font-medium mb-1.5">{label}</span>
+      <select className={fieldClass} value={value} onChange={(e) => onChange(e.target.value)}>
+        {cols.map((col) => <option key={col || "blank"} value={col}>{col || blankLabel}</option>)}
+      </select>
+    </label>
+  );
+}
+
+function Stat({ label, value, warn }) {
+  return (
+    <span className={`rounded-full px-2.5 py-1 text-xs border ${warn ? "border-[color:var(--color-danger)] bg-[color:var(--color-danger-soft)]" : "border-[color:var(--color-border)] bg-[color:var(--color-panel)]"}`}>
+      {label}: <b>{value}</b>
+    </span>
+  );
+}
+
+function columnsOf(book, sheet) {
+  const row = book?.sheets?.[sheet]?.[0];
+  return row ? Object.keys(row) : [];
+}
+
+function preferSheet(names, wanted) {
+  return names.find((name) => name.trim().toLowerCase() === wanted) || names[0] || "";
+}
+
+function replacePair(pairs, index, side, value) {
+  return pairs.map((pair, i) => (i === index ? { ...pair, [side]: value } : pair));
+}
+
+function formatKeys(keys) {
+  if (!keys || typeof keys !== "object") return "";
+  return Object.entries(keys).map(([key, value]) => `${key}=${value}`).join(", ");
+}
+
+function clip(value) {
+  const text = String(value || "");
+  return text.length > 180 ? `${text.slice(0, 180)}…` : text || "—";
+}
+
+function defaultRunName(answers, reference) {
+  const left = (answers?.filename || "answers").replace(/\.[^.]+$/, "");
+  const right = (reference?.filename || "reference").replace(/\.[^.]+$/, "");
+  return `${left} vs ${right}`;
+}
+
+function mergeGrades(items, graded) {
+  if (!graded?.length) return items;
+  const byIndex = new Map(graded.map((item) => [item.row_index, item]));
+  return items.map((item) => {
+    const next = byIndex.get(item.row_index);
+    if (!next) return item;
+    return { ...item, ...next };
+  });
+}
+
+async function postJson(url, body, method) {
+  const response = await fetch(url, {
+    method: method || "POST",
+    headers: body ? { "Content-Type": "application/json" } : undefined,
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  const payload = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(payload.error || `Request failed (${response.status})`);
+  return payload;
+}
+
+async function readWorkbook(file) {
+  const XLSX = await import("xlsx");
+  const workbook = XLSX.read(await file.arrayBuffer(), { type: "array" });
+  const sheets = {};
+  for (const name of workbook.SheetNames) {
+    const rows = XLSX.utils.sheet_to_json(workbook.Sheets[name], { defval: "", raw: false });
+    sheets[name] = rows.filter((row) => Object.values(row).some((value) => String(value).trim() !== ""));
+  }
+  return { filename: file.name, sheetNames: workbook.SheetNames, sheets };
+}
