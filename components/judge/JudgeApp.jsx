@@ -477,15 +477,11 @@ export default function JudgeApp() {
                   <tr>
                     <td colSpan={7} className="px-3 py-8 text-center text-[color:var(--color-muted)]">
                       Upload the model-answer file and the reference file. Sheet1 is the answers. Sheet2 is the rubric when the workbook has one.
-                      <span className="block mt-2">
-                        Test files:{" "}
-                        <a className="text-[color:var(--color-accent)] underline" href="/samples/judge-model-answers.csv">model answers</a>
-                        {" · "}
-                        <a className="text-[color:var(--color-accent)] underline" href="/samples/judge-reference.csv">reference</a>
-                        {" · "}
-                        <a className="text-[color:var(--color-accent)] underline" href="/samples/judge-model-answers-large.csv">large model answers</a>
-                        {" · "}
-                        <a className="text-[color:var(--color-accent)] underline" href="/samples/judge-reference-large.csv">large reference</a>
+                      <span className="mt-3 flex flex-wrap items-center justify-center gap-2">
+                        <a className="btn btn-secondary" href="/samples/judge-model-answers.csv" download>Small answers</a>
+                        <a className="btn btn-secondary" href="/samples/judge-reference.csv" download>Small reference</a>
+                        <a className="btn btn-secondary" href="/samples/judge-model-answers-large.csv" download><Download size={13} /> Large answers</a>
+                        <a className="btn btn-secondary" href="/samples/judge-reference-large.csv" download><Download size={13} /> Large reference</a>
                       </span>
                     </td>
                   </tr>
@@ -526,16 +522,21 @@ export default function JudgeApp() {
 
 function FileSlot({ label, book, onFile }) {
   return (
-    <label className="block">
+    <div>
       <span className="block text-xs font-medium mb-1.5">{label}</span>
-      <input
-        type="file"
-        accept=".csv,.tsv,.xlsx,.xls"
-        className="block w-full text-xs"
-        onChange={(e) => onFile(e.target.files?.[0])}
-      />
-      {book && <span className="block text-[11px] text-[color:var(--color-muted)] mt-1">{book.filename}</span>}
-    </label>
+      <label className="flex items-center gap-2 min-w-0 rounded-md border border-[color:var(--color-border)] bg-[color:var(--color-panel)] px-1.5 py-1.5 cursor-pointer hover:border-[color:var(--color-border-strong)]">
+        <span className="btn btn-secondary shrink-0 pointer-events-none">Choose file</span>
+        <span className={`text-xs truncate ${book ? "text-[color:var(--color-text)]" : "text-[color:var(--color-muted)]"}`}>
+          {book?.filename || "No file selected"}
+        </span>
+        <input
+          type="file"
+          accept=".csv,.tsv,.xlsx,.xls"
+          className="sr-only"
+          onChange={(e) => onFile(e.target.files?.[0])}
+        />
+      </label>
+    </div>
   );
 }
 
