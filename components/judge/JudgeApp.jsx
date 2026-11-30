@@ -34,6 +34,7 @@ export default function JudgeApp() {
   const [referenceColumn, setReferenceColumn] = useState("");
   const [categoryColumn, setCategoryColumn] = useState("");
   const [mappingTouched, setMappingTouched] = useState(false);
+  const [differentNames, setDifferentNames] = useState(false);
   const [runId, setRunId] = useState(null);
   const [lockedConfig, setLockedConfig] = useState("");
   const [savedItems, setSavedItems] = useState(null);
@@ -63,6 +64,10 @@ export default function JudgeApp() {
 
   const answerCols = columnsOf(answerBook, answerSheet);
   const referenceCols = columnsOf(referenceBook, referenceSheet);
+  const sharedCols = answerCols.filter(
+    (col) => referenceCols.includes(col) && col !== answerColumn && col !== referenceColumn,
+  );
+  const rubricSheetChoices = (referenceBook?.sheetNames || []).filter((name) => name !== referenceSheet);
 
   useEffect(() => {
     if (!answerBook) return;
@@ -134,6 +139,17 @@ export default function JudgeApp() {
     setRunId(null);
     setSavedItems(null);
     updater();
+  }
+
+  function toggleSharedKey(col) {
+    touchMapping(() => {
+      const on = keyPairs.some((pair) => pair.answer === col && pair.reference === col);
+      setKeyPairs(
+        on
+          ? keyPairs.filter((pair) => !(pair.answer === col && pair.reference === col))
+          : [...keyPairs.filter((pair) => pair.answer !== col && pair.reference !== col), { answer: col, reference: col }],
+      );
+    });
   }
 
   async function runScope(scope) {
@@ -360,52 +376,94 @@ export default function JudgeApp() {
           <FileSlot label="Model answers" book={answerBook} onFile={(file) => onPickFile(file, setAnswerBook)} />
           <FileSlot label="Reference answers" book={referenceBook} onFile={(file) => onPickFile(file, setReferenceBook)} />
 
-          {answerBook && (
-            <SheetSelect label="Answers sheet" names={answerBook.sheetNames} value={answerSheet} onChange={setAnswerSheet} />
-          )}
-          {referenceBook && (
-            <>
-              <SheetSelect label="Reference sheet" names={referenceBook.sheetNames} value={referenceSheet} onChange={setReferenceSheet} />
-              <SheetSelect
-                label="Rubric sheet"
-                names={["", ...referenceBook.sheetNames]}
-                value={rubricSheet}
-                onChange={(value) => {
-                  setRubricTouched(false);
-                  setRubricSheet(value);
-                }}
-                blankLabel="No rubric sheet"
-              />
-            </>
+          {(answerBook?.sheetNames.length > 1 || referenceBook?.sheetNames.length > 1) && (
+            <div className="space-y-2">
+              <p className="text-[11px] text-[color:var(--color-muted)]">
+                This file has more than one sheet. Choose which one to use.
+              </p>
+              {answerBook?.sheetNames.length > 1 && (
+                <SheetSelect label="Model answers sheet" names={answerBook.sheetNames} value={answerSheet} onChange={setAnswerSheet} />
+              )}
+              {referenceBook?.sheetNames.length > 1 && (
+                <SheetSelect label="Reference sheet" names={referenceBook.sheetNames} value={referenceSheet} onChange={setReferenceSheet} />
+              )}
+              {rubricSheetChoices.length > 0 && referenceBook?.sheetNames.length > 1 && (
+                <SheetSelect
+                  label="Category rules sheet"
+                  names={["", ...rubricSheetChoices]}
+                  value={rubricSheetChoices.includes(rubricSheet) ? rubricSheet : ""}
+                  onChange={(value) => {
+                    setRubricTouched(false);
+                    setRubricSheet(value);
+                  }}
+                  blankLabel="None"
+                />
+              )}
+            </div>
           )}
 
           {answerCols.length > 0 && referenceCols.length > 0 && (
-            <div className="space-y-2">
-              <div className="text-xs font-medium">Join keys</div>
-              {keyPairs.map((pair, index) => (
-                <div key={index} className="grid grid-cols-2 gap-2">
-                  <select className={fieldClass} value={pair.answer} onChange={(e) => touchMapping(() => setKeyPairs(replacePair(keyPairs, index, "answer", e.target.value)))}>
-                    {answerCols.map((col) => <option key={col}>{col}</option>)}
-                  </select>
-                  <select className={fieldClass} value={pair.reference} onChange={(e) => touchMapping(() => setKeyPairs(replacePair(keyPairs, index, "reference", e.target.value)))}>
-                    {referenceCols.map((col) => <option key={col}>{col}</option>)}
-                  </select>
+            <div className="rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-panel-2)] p-3 space-y-3">
+              <div>
+                <div className="text-xs font-medium">Match rows on</div>
+                <p className="text-[11px] text-[color:var(--color-muted)] mt-1">
+                  A model answer is compared with the reference row that has the same value in each selected column.
+                </p>
+              </div>
+              {!differentNames && sharedCols.length > 0 ? (
+                <div className="flex flex-wrap gap-1.5">
+                  {sharedCols.map((col) => {
+                    const on = keyPairs.some((pair) => pair.answer === col && pair.reference === col);
+                    return (
+                      <button
+                        key={col}
+                        type="button"
+                        className={on ? "btn btn-accent-soft" : "btn btn-secondary"}
+                        onClick={() => toggleSharedKey(col)}
+                      >
+                        {col}
+                      </button>
+                    );
+                  })}
                 </div>
-              ))}
-              <button
-                className="btn btn-ghost"
-                onClick={() => touchMapping(() => setKeyPairs([...keyPairs, { answer: answerCols[0], reference: referenceCols[0] }]))}
-              >
-                Add key
-              </button>
-              <ColumnSelect label="Model answer column" cols={answerCols} value={answerColumn} onChange={(value) => touchMapping(() => setAnswerColumn(value))} />
-              <ColumnSelect label="Reference answer column" cols={referenceCols} value={referenceColumn} onChange={(value) => touchMapping(() => setReferenceColumn(value))} />
-              <ColumnSelect label="Category column" cols={["", ...referenceCols]} value={categoryColumn} onChange={(value) => touchMapping(() => setCategoryColumn(value))} blankLabel="None" />
+              ) : (
+                <div className="space-y-2">
+                  <div className="grid grid-cols-2 gap-2 text-[11px] text-[color:var(--color-muted)]">
+                    <span>Model file</span>
+                    <span>Reference file</span>
+                  </div>
+                  {keyPairs.map((pair, index) => (
+                    <div key={index} className="grid grid-cols-2 gap-2">
+                      <select className={fieldClass} value={pair.answer} onChange={(e) => touchMapping(() => setKeyPairs(replacePair(keyPairs, index, "answer", e.target.value)))}>
+                        {answerCols.map((col) => <option key={col}>{col}</option>)}
+                      </select>
+                      <select className={fieldClass} value={pair.reference} onChange={(e) => touchMapping(() => setKeyPairs(replacePair(keyPairs, index, "reference", e.target.value)))}>
+                        {referenceCols.map((col) => <option key={col}>{col}</option>)}
+                      </select>
+                    </div>
+                  ))}
+                  <button
+                    type="button"
+                    className="btn btn-ghost"
+                    onClick={() => touchMapping(() => setKeyPairs([...keyPairs, { answer: answerCols[0], reference: referenceCols[0] }]))}
+                  >
+                    Add another column
+                  </button>
+                </div>
+              )}
+              {sharedCols.length > 0 && (
+                <button type="button" className="btn btn-ghost" onClick={() => setDifferentNames((value) => !value)}>
+                  {differentNames ? "Use the same column names" : "Column names are different"}
+                </button>
+              )}
+              <ColumnSelect label="Model answer" cols={answerCols} value={answerColumn} onChange={(value) => touchMapping(() => setAnswerColumn(value))} />
+              <ColumnSelect label="Correct answer" cols={referenceCols} value={referenceColumn} onChange={(value) => touchMapping(() => setReferenceColumn(value))} />
+              <ColumnSelect label="Category" cols={["", ...referenceCols]} value={categoryColumn} onChange={(value) => touchMapping(() => setCategoryColumn(value))} blankLabel="None" />
             </div>
           )}
 
           <label className="block">
-            <span className="block text-xs font-medium mb-1.5">Rubric text</span>
+            <span className="block text-xs font-medium mb-1.5">Category rules</span>
             <textarea
               className={`${fieldClass} min-h-24 text-[12px]`}
               value={rubric}
@@ -413,7 +471,7 @@ export default function JudgeApp() {
                 setRubricTouched(true);
                 setRubric(e.target.value);
               }}
-              placeholder="Filled from Sheet2 when that sheet exists. Edit it before running."
+              placeholder="Optional. Paste the rules for each category. Leave this empty if the category column is enough."
             />
           </label>
         </aside>
@@ -476,7 +534,7 @@ export default function JudgeApp() {
                 {preview.length === 0 && (
                   <tr>
                     <td colSpan={7} className="px-3 py-8 text-center text-[color:var(--color-muted)]">
-                      Upload the model-answer file and the reference file. Sheet1 is the answers. Sheet2 is the rubric when the workbook has one.
+                      Upload both files. The preview shows whether each model answer found its reference row.
                       <span className="mt-3 flex flex-wrap items-center justify-center gap-2">
                         <a className="btn btn-secondary" href="/samples/judge-model-answers.csv" download>Small answers</a>
                         <a className="btn btn-secondary" href="/samples/judge-reference.csv" download>Small reference</a>
