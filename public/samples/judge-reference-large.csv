@@ -1,0 +1,976 @@
+Day,Emergency,Prompt,Correct,Category
+1,Cedar River,river height,9.3 feet at the Cedar River gauge and steady,river height
+1,Cedar River,warning issue time,Flood warning issued at 6:03 a.m. local time.,warning issue time
+1,Cedar River,emergency response status,2 shelters open. Water rescues in progress.,emergency response status
+1,Cedar River,road closure,Main Street closed between 2st Avenue and 6th Avenue.,road closure
+1,North Fork,river height,9.0 feet at the North Fork gauge and steady,river height
+1,North Fork,warning issue time,Flood warning issued at 6:03 a.m. local time.,warning issue time
+1,North Fork,emergency response status,2 shelters open. Water rescues in progress.,emergency response status
+1,North Fork,road closure,Main Street closed between 2st Avenue and 6th Avenue.,road closure
+1,Mill Creek,river height,9.0 feet at the Mill Creek gauge and steady,river height
+1,Mill Creek,warning issue time,Flood warning issued at 6:03 a.m. local time.,warning issue time
+1,Mill Creek,emergency response status,2 shelters open. Water rescues in progress.,emergency response status
+1,Mill Creek,road closure,Main Street closed between 2st Avenue and 6th Avenue.,road closure
+1,Black Creek,river height,9.3 feet at the Black Creek gauge and steady,river height
+1,Black Creek,warning issue time,Flood warning issued at 6:03 a.m. local time.,warning issue time
+1,Black Creek,emergency response status,2 shelters open. Water rescues in progress.,emergency response status
+1,Black Creek,road closure,Main Street closed between 2st Avenue and 6th Avenue.,road closure
+1,East Branch,river height,9.3 feet at the East Branch gauge and steady,river height
+1,East Branch,warning issue time,Flood warning issued at 6:03 a.m. local time.,warning issue time
+1,East Branch,emergency response status,2 shelters open. Water rescues in progress.,emergency response status
+1,East Branch,road closure,Main Street closed between 2st Avenue and 6th Avenue.,road closure
+1,Harbor District,river height,9.0 feet at the Harbor District gauge and steady,river height
+1,Harbor District,warning issue time,Flood warning issued at 6:03 a.m. local time.,warning issue time
+1,Harbor District,emergency response status,2 shelters open. Water rescues in progress.,emergency response status
+1,Harbor District,road closure,Main Street closed between 2st Avenue and 6th Avenue.,road closure
+2,Cedar River,river height,10.3 feet at the Cedar River gauge and steady,river height
+2,Cedar River,warning issue time,Flood warning issued at 7:06 a.m. local time.,warning issue time
+2,Cedar River,emergency response status,3 shelters open. Water rescues on standby.,emergency response status
+2,Cedar River,road closure,Main Street closed between 3st Avenue and 7th Avenue.,road closure
+2,North Fork,river height,10.0 feet at the North Fork gauge and steady,river height
+2,North Fork,warning issue time,Flood warning issued at 7:06 a.m. local time.,warning issue time
+2,North Fork,emergency response status,3 shelters open. Water rescues on standby.,emergency response status
+2,North Fork,road closure,Main Street closed between 3st Avenue and 7th Avenue.,road closure
+2,Mill Creek,river height,10.0 feet at the Mill Creek gauge and steady,river height
+2,Mill Creek,warning issue time,Flood warning issued at 7:06 a.m. local time.,warning issue time
+2,Mill Creek,emergency response status,3 shelters open. Water rescues on standby.,emergency response status
+2,Mill Creek,road closure,Main Street closed between 3st Avenue and 7th Avenue.,road closure
+2,Black Creek,river height,10.3 feet at the Black Creek gauge and steady,river height
+2,Black Creek,warning issue time,Flood warning issued at 7:06 a.m. local time.,warning issue time
+2,Black Creek,emergency response status,3 shelters open. Water rescues on standby.,emergency response status
+2,Black Creek,road closure,Main Street closed between 3st Avenue and 7th Avenue.,road closure
+2,East Branch,river height,10.3 feet at the East Branch gauge and steady,river height
+2,East Branch,warning issue time,Flood warning issued at 7:06 a.m. local time.,warning issue time
+2,East Branch,emergency response status,3 shelters open. Water rescues on standby.,emergency response status
+2,East Branch,road closure,Main Street closed between 3st Avenue and 7th Avenue.,road closure
+2,Harbor District,river height,10.0 feet at the Harbor District gauge and steady,river height
+2,Harbor District,warning issue time,Flood warning issued at 7:06 a.m. local time.,warning issue time
+2,Harbor District,emergency response status,3 shelters open. Water rescues on standby.,emergency response status
+2,Harbor District,road closure,Main Street closed between 3st Avenue and 7th Avenue.,road closure
+3,Cedar River,river height,11.3 feet at the Cedar River gauge and steady,river height
+3,Cedar River,warning issue time,Flood warning issued at 8:09 a.m. local time.,warning issue time
+3,Cedar River,emergency response status,1 shelters open. Water rescues in progress.,emergency response status
+3,Cedar River,road closure,Main Street closed between 4st Avenue and 8th Avenue.,road closure
+3,North Fork,river height,11.0 feet at the North Fork gauge and steady,river height
+3,North Fork,warning issue time,Flood warning issued at 8:09 a.m. local time.,warning issue time
+3,North Fork,emergency response status,1 shelters open. Water rescues in progress.,emergency response status
+3,North Fork,road closure,Main Street closed between 4st Avenue and 8th Avenue.,road closure
+3,Mill Creek,river height,11.0 feet at the Mill Creek gauge and steady,river height
+3,Mill Creek,warning issue time,Flood warning issued at 8:09 a.m. local time.,warning issue time
+3,Mill Creek,emergency response status,1 shelters open. Water rescues in progress.,emergency response status
+3,Mill Creek,road closure,Main Street closed between 4st Avenue and 8th Avenue.,road closure
+3,Black Creek,river height,11.3 feet at the Black Creek gauge and steady,river height
+3,Black Creek,warning issue time,Flood warning issued at 8:09 a.m. local time.,warning issue time
+3,Black Creek,emergency response status,1 shelters open. Water rescues in progress.,emergency response status
+3,Black Creek,road closure,Main Street closed between 4st Avenue and 8th Avenue.,road closure
+3,East Branch,river height,11.3 feet at the East Branch gauge and steady,river height
+3,East Branch,warning issue time,Flood warning issued at 8:09 a.m. local time.,warning issue time
+3,East Branch,emergency response status,1 shelters open. Water rescues in progress.,emergency response status
+3,East Branch,road closure,Main Street closed between 4st Avenue and 8th Avenue.,road closure
+3,Harbor District,river height,11.0 feet at the Harbor District gauge and steady,river height
+3,Harbor District,warning issue time,Flood warning issued at 8:09 a.m. local time.,warning issue time
+3,Harbor District,emergency response status,1 shelters open. Water rescues in progress.,emergency response status
+3,Harbor District,road closure,Main Street closed between 4st Avenue and 8th Avenue.,road closure
+4,Cedar River,river height,12.3 feet at the Cedar River gauge and steady,river height
+4,Cedar River,warning issue time,Flood warning issued at 9:12 a.m. local time.,warning issue time
+4,Cedar River,emergency response status,2 shelters open. Water rescues on standby. Evacuation recommended below 14th Avenue.,emergency response status
+4,Cedar River,road closure,Main Street closed between 1st Avenue and 9th Avenue.,road closure
+4,North Fork,river height,12.0 feet at the North Fork gauge and steady,river height
+4,North Fork,warning issue time,Flood warning issued at 9:12 a.m. local time.,warning issue time
+4,North Fork,emergency response status,2 shelters open. Water rescues on standby. Evacuation recommended below 14th Avenue.,emergency response status
+4,North Fork,road closure,Main Street closed between 1st Avenue and 9th Avenue.,road closure
+4,Mill Creek,river height,12.0 feet at the Mill Creek gauge and steady,river height
+4,Mill Creek,warning issue time,Flood warning issued at 9:12 a.m. local time.,warning issue time
+4,Mill Creek,emergency response status,2 shelters open. Water rescues on standby. Evacuation recommended below 14th Avenue.,emergency response status
+4,Mill Creek,road closure,Main Street closed between 1st Avenue and 9th Avenue.,road closure
+4,Black Creek,river height,12.3 feet at the Black Creek gauge and steady,river height
+4,Black Creek,warning issue time,Flood warning issued at 9:12 a.m. local time.,warning issue time
+4,Black Creek,emergency response status,2 shelters open. Water rescues on standby. Evacuation recommended below 14th Avenue.,emergency response status
+4,Black Creek,road closure,Main Street closed between 1st Avenue and 9th Avenue.,road closure
+4,East Branch,river height,12.3 feet at the East Branch gauge and steady,river height
+4,East Branch,warning issue time,Flood warning issued at 9:12 a.m. local time.,warning issue time
+4,East Branch,emergency response status,2 shelters open. Water rescues on standby. Evacuation recommended below 14th Avenue.,emergency response status
+4,East Branch,road closure,Main Street closed between 1st Avenue and 9th Avenue.,road closure
+4,Harbor District,river height,12.0 feet at the Harbor District gauge and steady,river height
+4,Harbor District,warning issue time,Flood warning issued at 9:12 a.m. local time.,warning issue time
+4,Harbor District,emergency response status,2 shelters open. Water rescues on standby. Evacuation recommended below 14th Avenue.,emergency response status
+4,Harbor District,road closure,Main Street closed between 1st Avenue and 9th Avenue.,road closure
+5,Cedar River,river height,13.3 feet at the Cedar River gauge and rising,river height
+5,Cedar River,warning issue time,Flood warning issued at 10:15 a.m. local time.,warning issue time
+5,Cedar River,emergency response status,3 shelters open. Water rescues in progress.,emergency response status
+5,Cedar River,road closure,Main Street closed between 2st Avenue and 10th Avenue.,road closure
+5,North Fork,river height,13.0 feet at the North Fork gauge and rising,river height
+5,North Fork,warning issue time,Flood warning issued at 10:15 a.m. local time.,warning issue time
+5,North Fork,emergency response status,3 shelters open. Water rescues in progress.,emergency response status
+5,North Fork,road closure,Main Street closed between 2st Avenue and 10th Avenue.,road closure
+5,Mill Creek,river height,13.0 feet at the Mill Creek gauge and rising,river height
+5,Mill Creek,warning issue time,Flood warning issued at 10:15 a.m. local time.,warning issue time
+5,Mill Creek,emergency response status,3 shelters open. Water rescues in progress.,emergency response status
+5,Mill Creek,road closure,Main Street closed between 2st Avenue and 10th Avenue.,road closure
+5,Black Creek,river height,13.3 feet at the Black Creek gauge and rising,river height
+5,Black Creek,warning issue time,Flood warning issued at 10:15 a.m. local time.,warning issue time
+5,Black Creek,emergency response status,3 shelters open. Water rescues in progress.,emergency response status
+5,Black Creek,road closure,Main Street closed between 2st Avenue and 10th Avenue.,road closure
+5,East Branch,river height,13.3 feet at the East Branch gauge and rising,river height
+5,East Branch,warning issue time,Flood warning issued at 10:15 a.m. local time.,warning issue time
+5,East Branch,emergency response status,3 shelters open. Water rescues in progress.,emergency response status
+5,East Branch,road closure,Main Street closed between 2st Avenue and 10th Avenue.,road closure
+5,Harbor District,river height,13.0 feet at the Harbor District gauge and rising,river height
+5,Harbor District,warning issue time,Flood warning issued at 10:15 a.m. local time.,warning issue time
+5,Harbor District,emergency response status,3 shelters open. Water rescues in progress.,emergency response status
+5,Harbor District,road closure,Main Street closed between 2st Avenue and 10th Avenue.,road closure
+6,Cedar River,river height,14.3 feet at the Cedar River gauge and steady,river height
+6,Cedar River,warning issue time,Flood warning issued at 11:18 a.m. local time.,warning issue time
+6,Cedar River,emergency response status,1 shelters open. Water rescues on standby.,emergency response status
+6,Cedar River,road closure,Main Street closed between 3st Avenue and 5th Avenue.,road closure
+6,North Fork,river height,14.0 feet at the North Fork gauge and steady,river height
+6,North Fork,warning issue time,Flood warning issued at 11:18 a.m. local time.,warning issue time
+6,North Fork,emergency response status,1 shelters open. Water rescues on standby.,emergency response status
+6,North Fork,road closure,Main Street closed between 3st Avenue and 5th Avenue.,road closure
+6,Mill Creek,river height,14.0 feet at the Mill Creek gauge and steady,river height
+6,Mill Creek,warning issue time,Flood warning issued at 11:18 a.m. local time.,warning issue time
+6,Mill Creek,emergency response status,1 shelters open. Water rescues on standby.,emergency response status
+6,Mill Creek,road closure,Main Street closed between 3st Avenue and 5th Avenue.,road closure
+6,Black Creek,river height,14.3 feet at the Black Creek gauge and steady,river height
+6,Black Creek,warning issue time,Flood warning issued at 11:18 a.m. local time.,warning issue time
+6,Black Creek,emergency response status,1 shelters open. Water rescues on standby.,emergency response status
+6,Black Creek,road closure,Main Street closed between 3st Avenue and 5th Avenue.,road closure
+6,East Branch,river height,14.3 feet at the East Branch gauge and steady,river height
+6,East Branch,warning issue time,Flood warning issued at 11:18 a.m. local time.,warning issue time
+6,East Branch,emergency response status,1 shelters open. Water rescues on standby.,emergency response status
+6,East Branch,road closure,Main Street closed between 3st Avenue and 5th Avenue.,road closure
+6,Harbor District,river height,14.0 feet at the Harbor District gauge and steady,river height
+6,Harbor District,warning issue time,Flood warning issued at 11:18 a.m. local time.,warning issue time
+6,Harbor District,emergency response status,1 shelters open. Water rescues on standby.,emergency response status
+6,Harbor District,road closure,Main Street closed between 3st Avenue and 5th Avenue.,road closure
+7,Cedar River,river height,15.3 feet at the Cedar River gauge and steady,river height
+7,Cedar River,warning issue time,Flood warning issued at 5:21 a.m. local time.,warning issue time
+7,Cedar River,emergency response status,2 shelters open. Water rescues in progress.,emergency response status
+7,Cedar River,road closure,Main Street closed between 4st Avenue and 6th Avenue.,road closure
+7,North Fork,river height,15.0 feet at the North Fork gauge and steady,river height
+7,North Fork,warning issue time,Flood warning issued at 5:21 a.m. local time.,warning issue time
+7,North Fork,emergency response status,2 shelters open. Water rescues in progress.,emergency response status
+7,North Fork,road closure,Main Street closed between 4st Avenue and 6th Avenue.,road closure
+7,Mill Creek,river height,15.0 feet at the Mill Creek gauge and steady,river height
+7,Mill Creek,warning issue time,Flood warning issued at 5:21 a.m. local time.,warning issue time
+7,Mill Creek,emergency response status,2 shelters open. Water rescues in progress.,emergency response status
+7,Mill Creek,road closure,Main Street closed between 4st Avenue and 6th Avenue.,road closure
+7,Black Creek,river height,15.3 feet at the Black Creek gauge and steady,river height
+7,Black Creek,warning issue time,Flood warning issued at 5:21 a.m. local time.,warning issue time
+7,Black Creek,emergency response status,2 shelters open. Water rescues in progress.,emergency response status
+7,Black Creek,road closure,Main Street closed between 4st Avenue and 6th Avenue.,road closure
+7,East Branch,river height,15.3 feet at the East Branch gauge and steady,river height
+7,East Branch,warning issue time,Flood warning issued at 5:21 a.m. local time.,warning issue time
+7,East Branch,emergency response status,2 shelters open. Water rescues in progress.,emergency response status
+7,East Branch,road closure,Main Street closed between 4st Avenue and 6th Avenue.,road closure
+7,Harbor District,river height,15.0 feet at the Harbor District gauge and steady,river height
+7,Harbor District,warning issue time,Flood warning issued at 5:21 a.m. local time.,warning issue time
+7,Harbor District,emergency response status,2 shelters open. Water rescues in progress.,emergency response status
+7,Harbor District,road closure,Main Street closed between 4st Avenue and 6th Avenue.,road closure
+8,Cedar River,river height,16.3 feet at the Cedar River gauge and steady,river height
+8,Cedar River,warning issue time,Flood warning issued at 6:24 a.m. local time.,warning issue time
+8,Cedar River,emergency response status,3 shelters open. Water rescues on standby. Evacuation recommended below 10th Avenue.,emergency response status
+8,Cedar River,road closure,Main Street closed between 1st Avenue and 7th Avenue.,road closure
+8,North Fork,river height,16.0 feet at the North Fork gauge and steady,river height
+8,North Fork,warning issue time,Flood warning issued at 6:24 a.m. local time.,warning issue time
+8,North Fork,emergency response status,3 shelters open. Water rescues on standby. Evacuation recommended below 10th Avenue.,emergency response status
+8,North Fork,road closure,Main Street closed between 1st Avenue and 7th Avenue.,road closure
+8,Mill Creek,river height,16.0 feet at the Mill Creek gauge and steady,river height
+8,Mill Creek,warning issue time,Flood warning issued at 6:24 a.m. local time.,warning issue time
+8,Mill Creek,emergency response status,3 shelters open. Water rescues on standby. Evacuation recommended below 10th Avenue.,emergency response status
+8,Mill Creek,road closure,Main Street closed between 1st Avenue and 7th Avenue.,road closure
+8,Black Creek,river height,16.3 feet at the Black Creek gauge and steady,river height
+8,Black Creek,warning issue time,Flood warning issued at 6:24 a.m. local time.,warning issue time
+8,Black Creek,emergency response status,3 shelters open. Water rescues on standby. Evacuation recommended below 10th Avenue.,emergency response status
+8,Black Creek,road closure,Main Street closed between 1st Avenue and 7th Avenue.,road closure
+8,East Branch,river height,16.3 feet at the East Branch gauge and steady,river height
+8,East Branch,warning issue time,Flood warning issued at 6:24 a.m. local time.,warning issue time
+8,East Branch,emergency response status,3 shelters open. Water rescues on standby. Evacuation recommended below 10th Avenue.,emergency response status
+8,East Branch,road closure,Main Street closed between 1st Avenue and 7th Avenue.,road closure
+8,Harbor District,river height,16.0 feet at the Harbor District gauge and steady,river height
+8,Harbor District,warning issue time,Flood warning issued at 6:24 a.m. local time.,warning issue time
+8,Harbor District,emergency response status,3 shelters open. Water rescues on standby. Evacuation recommended below 10th Avenue.,emergency response status
+8,Harbor District,road closure,Main Street closed between 1st Avenue and 7th Avenue.,road closure
+9,Cedar River,river height,17.3 feet at the Cedar River gauge and steady,river height
+9,Cedar River,warning issue time,Flood warning issued at 7:27 a.m. local time.,warning issue time
+9,Cedar River,emergency response status,1 shelters open. Water rescues in progress.,emergency response status
+9,Cedar River,road closure,Main Street closed between 2st Avenue and 8th Avenue.,road closure
+9,North Fork,river height,17.0 feet at the North Fork gauge and steady,river height
+9,North Fork,warning issue time,Flood warning issued at 7:27 a.m. local time.,warning issue time
+9,North Fork,emergency response status,1 shelters open. Water rescues in progress.,emergency response status
+9,North Fork,road closure,Main Street closed between 2st Avenue and 8th Avenue.,road closure
+9,Mill Creek,river height,17.0 feet at the Mill Creek gauge and steady,river height
+9,Mill Creek,warning issue time,Flood warning issued at 7:27 a.m. local time.,warning issue time
+9,Mill Creek,emergency response status,1 shelters open. Water rescues in progress.,emergency response status
+9,Mill Creek,road closure,Main Street closed between 2st Avenue and 8th Avenue.,road closure
+9,Black Creek,river height,17.3 feet at the Black Creek gauge and steady,river height
+9,Black Creek,warning issue time,Flood warning issued at 7:27 a.m. local time.,warning issue time
+9,Black Creek,emergency response status,1 shelters open. Water rescues in progress.,emergency response status
+9,Black Creek,road closure,Main Street closed between 2st Avenue and 8th Avenue.,road closure
+9,East Branch,river height,17.3 feet at the East Branch gauge and steady,river height
+9,East Branch,warning issue time,Flood warning issued at 7:27 a.m. local time.,warning issue time
+9,East Branch,emergency response status,1 shelters open. Water rescues in progress.,emergency response status
+9,East Branch,road closure,Main Street closed between 2st Avenue and 8th Avenue.,road closure
+9,Harbor District,river height,17.0 feet at the Harbor District gauge and steady,river height
+9,Harbor District,warning issue time,Flood warning issued at 7:27 a.m. local time.,warning issue time
+9,Harbor District,emergency response status,1 shelters open. Water rescues in progress.,emergency response status
+9,Harbor District,road closure,Main Street closed between 2st Avenue and 8th Avenue.,road closure
+10,Cedar River,river height,18.3 feet at the Cedar River gauge and rising,river height
+10,Cedar River,warning issue time,Flood warning issued at 8:30 a.m. local time.,warning issue time
+10,Cedar River,emergency response status,2 shelters open. Water rescues on standby.,emergency response status
+10,Cedar River,road closure,Main Street closed between 3st Avenue and 9th Avenue.,road closure
+10,North Fork,river height,18.0 feet at the North Fork gauge and rising,river height
+10,North Fork,warning issue time,Flood warning issued at 8:30 a.m. local time.,warning issue time
+10,North Fork,emergency response status,2 shelters open. Water rescues on standby.,emergency response status
+10,North Fork,road closure,Main Street closed between 3st Avenue and 9th Avenue.,road closure
+10,Mill Creek,river height,18.0 feet at the Mill Creek gauge and rising,river height
+10,Mill Creek,warning issue time,Flood warning issued at 8:30 a.m. local time.,warning issue time
+10,Mill Creek,emergency response status,2 shelters open. Water rescues on standby.,emergency response status
+10,Mill Creek,road closure,Main Street closed between 3st Avenue and 9th Avenue.,road closure
+10,Black Creek,river height,18.3 feet at the Black Creek gauge and rising,river height
+10,Black Creek,warning issue time,Flood warning issued at 8:30 a.m. local time.,warning issue time
+10,Black Creek,emergency response status,2 shelters open. Water rescues on standby.,emergency response status
+10,Black Creek,road closure,Main Street closed between 3st Avenue and 9th Avenue.,road closure
+10,East Branch,river height,18.3 feet at the East Branch gauge and rising,river height
+10,East Branch,warning issue time,Flood warning issued at 8:30 a.m. local time.,warning issue time
+10,East Branch,emergency response status,2 shelters open. Water rescues on standby.,emergency response status
+10,East Branch,road closure,Main Street closed between 3st Avenue and 9th Avenue.,road closure
+10,Harbor District,river height,18.0 feet at the Harbor District gauge and rising,river height
+10,Harbor District,warning issue time,Flood warning issued at 8:30 a.m. local time.,warning issue time
+10,Harbor District,emergency response status,2 shelters open. Water rescues on standby.,emergency response status
+10,Harbor District,road closure,Main Street closed between 3st Avenue and 9th Avenue.,road closure
+11,Cedar River,river height,19.3 feet at the Cedar River gauge and falling,river height
+11,Cedar River,warning issue time,Flood warning issued at 9:33 a.m. local time.,warning issue time
+11,Cedar River,emergency response status,3 shelters open. Water rescues in progress.,emergency response status
+11,Cedar River,road closure,Main Street closed between 4st Avenue and 10th Avenue.,road closure
+11,North Fork,river height,19.0 feet at the North Fork gauge and falling,river height
+11,North Fork,warning issue time,Flood warning issued at 9:33 a.m. local time.,warning issue time
+11,North Fork,emergency response status,3 shelters open. Water rescues in progress.,emergency response status
+11,North Fork,road closure,Main Street closed between 4st Avenue and 10th Avenue.,road closure
+11,Mill Creek,river height,19.0 feet at the Mill Creek gauge and falling,river height
+11,Mill Creek,warning issue time,Flood warning issued at 9:33 a.m. local time.,warning issue time
+11,Mill Creek,emergency response status,3 shelters open. Water rescues in progress.,emergency response status
+11,Mill Creek,road closure,Main Street closed between 4st Avenue and 10th Avenue.,road closure
+11,Black Creek,river height,19.3 feet at the Black Creek gauge and falling,river height
+11,Black Creek,warning issue time,Flood warning issued at 9:33 a.m. local time.,warning issue time
+11,Black Creek,emergency response status,3 shelters open. Water rescues in progress.,emergency response status
+11,Black Creek,road closure,Main Street closed between 4st Avenue and 10th Avenue.,road closure
+11,East Branch,river height,19.3 feet at the East Branch gauge and falling,river height
+11,East Branch,warning issue time,Flood warning issued at 9:33 a.m. local time.,warning issue time
+11,East Branch,emergency response status,3 shelters open. Water rescues in progress.,emergency response status
+11,East Branch,road closure,Main Street closed between 4st Avenue and 10th Avenue.,road closure
+11,Harbor District,river height,19.0 feet at the Harbor District gauge and falling,river height
+11,Harbor District,warning issue time,Flood warning issued at 9:33 a.m. local time.,warning issue time
+11,Harbor District,emergency response status,3 shelters open. Water rescues in progress.,emergency response status
+11,Harbor District,road closure,Main Street closed between 4st Avenue and 10th Avenue.,road closure
+12,Cedar River,river height,20.3 feet at the Cedar River gauge and steady,river height
+12,Cedar River,warning issue time,Flood warning issued at 10:36 a.m. local time.,warning issue time
+12,Cedar River,emergency response status,1 shelters open. Water rescues on standby. Evacuation recommended below 14th Avenue.,emergency response status
+12,Cedar River,road closure,Main Street closed between 1st Avenue and 5th Avenue.,road closure
+12,North Fork,river height,20.0 feet at the North Fork gauge and steady,river height
+12,North Fork,warning issue time,Flood warning issued at 10:36 a.m. local time.,warning issue time
+12,North Fork,emergency response status,1 shelters open. Water rescues on standby. Evacuation recommended below 14th Avenue.,emergency response status
+12,North Fork,road closure,Main Street closed between 1st Avenue and 5th Avenue.,road closure
+12,Mill Creek,river height,20.0 feet at the Mill Creek gauge and steady,river height
+12,Mill Creek,warning issue time,Flood warning issued at 10:36 a.m. local time.,warning issue time
+12,Mill Creek,emergency response status,1 shelters open. Water rescues on standby. Evacuation recommended below 14th Avenue.,emergency response status
+12,Mill Creek,road closure,Main Street closed between 1st Avenue and 5th Avenue.,road closure
+12,Black Creek,river height,20.3 feet at the Black Creek gauge and steady,river height
+12,Black Creek,warning issue time,Flood warning issued at 10:36 a.m. local time.,warning issue time
+12,Black Creek,emergency response status,1 shelters open. Water rescues on standby. Evacuation recommended below 14th Avenue.,emergency response status
+12,Black Creek,road closure,Main Street closed between 1st Avenue and 5th Avenue.,road closure
+12,East Branch,river height,20.3 feet at the East Branch gauge and steady,river height
+12,East Branch,warning issue time,Flood warning issued at 10:36 a.m. local time.,warning issue time
+12,East Branch,emergency response status,1 shelters open. Water rescues on standby. Evacuation recommended below 14th Avenue.,emergency response status
+12,East Branch,road closure,Main Street closed between 1st Avenue and 5th Avenue.,road closure
+12,Harbor District,river height,20.0 feet at the Harbor District gauge and steady,river height
+12,Harbor District,warning issue time,Flood warning issued at 10:36 a.m. local time.,warning issue time
+12,Harbor District,emergency response status,1 shelters open. Water rescues on standby. Evacuation recommended below 14th Avenue.,emergency response status
+12,Harbor District,road closure,Main Street closed between 1st Avenue and 5th Avenue.,road closure
+13,Cedar River,river height,21.3 feet at the Cedar River gauge and steady,river height
+13,Cedar River,warning issue time,Flood warning issued at 11:39 a.m. local time.,warning issue time
+13,Cedar River,emergency response status,2 shelters open. Water rescues in progress.,emergency response status
+13,Cedar River,road closure,Main Street closed between 2st Avenue and 6th Avenue.,road closure
+13,North Fork,river height,21.0 feet at the North Fork gauge and steady,river height
+13,North Fork,warning issue time,Flood warning issued at 11:39 a.m. local time.,warning issue time
+13,North Fork,emergency response status,2 shelters open. Water rescues in progress.,emergency response status
+13,North Fork,road closure,Main Street closed between 2st Avenue and 6th Avenue.,road closure
+13,Mill Creek,river height,21.0 feet at the Mill Creek gauge and steady,river height
+13,Mill Creek,warning issue time,Flood warning issued at 11:39 a.m. local time.,warning issue time
+13,Mill Creek,emergency response status,2 shelters open. Water rescues in progress.,emergency response status
+13,Mill Creek,road closure,Main Street closed between 2st Avenue and 6th Avenue.,road closure
+13,Black Creek,river height,21.3 feet at the Black Creek gauge and steady,river height
+13,Black Creek,warning issue time,Flood warning issued at 11:39 a.m. local time.,warning issue time
+13,Black Creek,emergency response status,2 shelters open. Water rescues in progress.,emergency response status
+13,Black Creek,road closure,Main Street closed between 2st Avenue and 6th Avenue.,road closure
+13,East Branch,river height,21.3 feet at the East Branch gauge and steady,river height
+13,East Branch,warning issue time,Flood warning issued at 11:39 a.m. local time.,warning issue time
+13,East Branch,emergency response status,2 shelters open. Water rescues in progress.,emergency response status
+13,East Branch,road closure,Main Street closed between 2st Avenue and 6th Avenue.,road closure
+13,Harbor District,river height,21.0 feet at the Harbor District gauge and steady,river height
+13,Harbor District,warning issue time,Flood warning issued at 11:39 a.m. local time.,warning issue time
+13,Harbor District,emergency response status,2 shelters open. Water rescues in progress.,emergency response status
+13,Harbor District,road closure,Main Street closed between 2st Avenue and 6th Avenue.,road closure
+14,Cedar River,river height,22.3 feet at the Cedar River gauge and steady,river height
+14,Cedar River,warning issue time,Flood warning issued at 5:42 a.m. local time.,warning issue time
+14,Cedar River,emergency response status,3 shelters open. Water rescues on standby.,emergency response status
+14,Cedar River,road closure,Main Street closed between 3st Avenue and 7th Avenue.,road closure
+14,North Fork,river height,22.0 feet at the North Fork gauge and steady,river height
+14,North Fork,warning issue time,Flood warning issued at 5:42 a.m. local time.,warning issue time
+14,North Fork,emergency response status,3 shelters open. Water rescues on standby.,emergency response status
+14,North Fork,road closure,Main Street closed between 3st Avenue and 7th Avenue.,road closure
+14,Mill Creek,river height,22.0 feet at the Mill Creek gauge and steady,river height
+14,Mill Creek,warning issue time,Flood warning issued at 5:42 a.m. local time.,warning issue time
+14,Mill Creek,emergency response status,3 shelters open. Water rescues on standby.,emergency response status
+14,Mill Creek,road closure,Main Street closed between 3st Avenue and 7th Avenue.,road closure
+14,Black Creek,river height,22.3 feet at the Black Creek gauge and steady,river height
+14,Black Creek,warning issue time,Flood warning issued at 5:42 a.m. local time.,warning issue time
+14,Black Creek,emergency response status,3 shelters open. Water rescues on standby.,emergency response status
+14,Black Creek,road closure,Main Street closed between 3st Avenue and 7th Avenue.,road closure
+14,East Branch,river height,22.3 feet at the East Branch gauge and steady,river height
+14,East Branch,warning issue time,Flood warning issued at 5:42 a.m. local time.,warning issue time
+14,East Branch,emergency response status,3 shelters open. Water rescues on standby.,emergency response status
+14,East Branch,road closure,Main Street closed between 3st Avenue and 7th Avenue.,road closure
+14,Harbor District,river height,22.0 feet at the Harbor District gauge and steady,river height
+14,Harbor District,warning issue time,Flood warning issued at 5:42 a.m. local time.,warning issue time
+14,Harbor District,emergency response status,3 shelters open. Water rescues on standby.,emergency response status
+14,Harbor District,road closure,Main Street closed between 3st Avenue and 7th Avenue.,road closure
+15,Cedar River,river height,23.3 feet at the Cedar River gauge and rising,river height
+15,Cedar River,warning issue time,Flood warning issued at 6:45 a.m. local time.,warning issue time
+15,Cedar River,emergency response status,1 shelters open. Water rescues in progress.,emergency response status
+15,Cedar River,road closure,Main Street closed between 4st Avenue and 8th Avenue.,road closure
+15,North Fork,river height,23.0 feet at the North Fork gauge and rising,river height
+15,North Fork,warning issue time,Flood warning issued at 6:45 a.m. local time.,warning issue time
+15,North Fork,emergency response status,1 shelters open. Water rescues in progress.,emergency response status
+15,North Fork,road closure,Main Street closed between 4st Avenue and 8th Avenue.,road closure
+15,Mill Creek,river height,23.0 feet at the Mill Creek gauge and rising,river height
+15,Mill Creek,warning issue time,Flood warning issued at 6:45 a.m. local time.,warning issue time
+15,Mill Creek,emergency response status,1 shelters open. Water rescues in progress.,emergency response status
+15,Mill Creek,road closure,Main Street closed between 4st Avenue and 8th Avenue.,road closure
+15,Black Creek,river height,23.3 feet at the Black Creek gauge and rising,river height
+15,Black Creek,warning issue time,Flood warning issued at 6:45 a.m. local time.,warning issue time
+15,Black Creek,emergency response status,1 shelters open. Water rescues in progress.,emergency response status
+15,Black Creek,road closure,Main Street closed between 4st Avenue and 8th Avenue.,road closure
+15,East Branch,river height,23.3 feet at the East Branch gauge and rising,river height
+15,East Branch,warning issue time,Flood warning issued at 6:45 a.m. local time.,warning issue time
+15,East Branch,emergency response status,1 shelters open. Water rescues in progress.,emergency response status
+15,East Branch,road closure,Main Street closed between 4st Avenue and 8th Avenue.,road closure
+15,Harbor District,river height,23.0 feet at the Harbor District gauge and rising,river height
+15,Harbor District,warning issue time,Flood warning issued at 6:45 a.m. local time.,warning issue time
+15,Harbor District,emergency response status,1 shelters open. Water rescues in progress.,emergency response status
+15,Harbor District,road closure,Main Street closed between 4st Avenue and 8th Avenue.,road closure
+16,Cedar River,river height,24.3 feet at the Cedar River gauge and steady,river height
+16,Cedar River,warning issue time,Flood warning issued at 7:48 a.m. local time.,warning issue time
+16,Cedar River,emergency response status,2 shelters open. Water rescues on standby. Evacuation recommended below 10th Avenue.,emergency response status
+16,Cedar River,road closure,Main Street closed between 1st Avenue and 9th Avenue.,road closure
+16,North Fork,river height,24.0 feet at the North Fork gauge and steady,river height
+16,North Fork,warning issue time,Flood warning issued at 7:48 a.m. local time.,warning issue time
+16,North Fork,emergency response status,2 shelters open. Water rescues on standby. Evacuation recommended below 10th Avenue.,emergency response status
+16,North Fork,road closure,Main Street closed between 1st Avenue and 9th Avenue.,road closure
+16,Mill Creek,river height,24.0 feet at the Mill Creek gauge and steady,river height
+16,Mill Creek,warning issue time,Flood warning issued at 7:48 a.m. local time.,warning issue time
+16,Mill Creek,emergency response status,2 shelters open. Water rescues on standby. Evacuation recommended below 10th Avenue.,emergency response status
+16,Mill Creek,road closure,Main Street closed between 1st Avenue and 9th Avenue.,road closure
+16,Black Creek,river height,24.3 feet at the Black Creek gauge and steady,river height
+16,Black Creek,warning issue time,Flood warning issued at 7:48 a.m. local time.,warning issue time
+16,Black Creek,emergency response status,2 shelters open. Water rescues on standby. Evacuation recommended below 10th Avenue.,emergency response status
+16,Black Creek,road closure,Main Street closed between 1st Avenue and 9th Avenue.,road closure
+16,East Branch,river height,24.3 feet at the East Branch gauge and steady,river height
+16,East Branch,warning issue time,Flood warning issued at 7:48 a.m. local time.,warning issue time
+16,East Branch,emergency response status,2 shelters open. Water rescues on standby. Evacuation recommended below 10th Avenue.,emergency response status
+16,East Branch,road closure,Main Street closed between 1st Avenue and 9th Avenue.,road closure
+16,Harbor District,river height,24.0 feet at the Harbor District gauge and steady,river height
+16,Harbor District,warning issue time,Flood warning issued at 7:48 a.m. local time.,warning issue time
+16,Harbor District,emergency response status,2 shelters open. Water rescues on standby. Evacuation recommended below 10th Avenue.,emergency response status
+16,Harbor District,road closure,Main Street closed between 1st Avenue and 9th Avenue.,road closure
+17,Cedar River,river height,8.3 feet at the Cedar River gauge and steady,river height
+17,Cedar River,warning issue time,Flood warning issued at 8:51 a.m. local time.,warning issue time
+17,Cedar River,emergency response status,3 shelters open. Water rescues in progress.,emergency response status
+17,Cedar River,road closure,Main Street closed between 2st Avenue and 10th Avenue.,road closure
+17,North Fork,river height,8.0 feet at the North Fork gauge and steady,river height
+17,North Fork,warning issue time,Flood warning issued at 8:51 a.m. local time.,warning issue time
+17,North Fork,emergency response status,3 shelters open. Water rescues in progress.,emergency response status
+17,North Fork,road closure,Main Street closed between 2st Avenue and 10th Avenue.,road closure
+17,Mill Creek,river height,8.0 feet at the Mill Creek gauge and steady,river height
+17,Mill Creek,warning issue time,Flood warning issued at 8:51 a.m. local time.,warning issue time
+17,Mill Creek,emergency response status,3 shelters open. Water rescues in progress.,emergency response status
+17,Mill Creek,road closure,Main Street closed between 2st Avenue and 10th Avenue.,road closure
+17,Black Creek,river height,8.3 feet at the Black Creek gauge and steady,river height
+17,Black Creek,warning issue time,Flood warning issued at 8:51 a.m. local time.,warning issue time
+17,Black Creek,emergency response status,3 shelters open. Water rescues in progress.,emergency response status
+17,Black Creek,road closure,Main Street closed between 2st Avenue and 10th Avenue.,road closure
+17,East Branch,river height,8.3 feet at the East Branch gauge and steady,river height
+17,East Branch,warning issue time,Flood warning issued at 8:51 a.m. local time.,warning issue time
+17,East Branch,emergency response status,3 shelters open. Water rescues in progress.,emergency response status
+17,East Branch,road closure,Main Street closed between 2st Avenue and 10th Avenue.,road closure
+17,Harbor District,river height,8.0 feet at the Harbor District gauge and steady,river height
+17,Harbor District,warning issue time,Flood warning issued at 8:51 a.m. local time.,warning issue time
+17,Harbor District,emergency response status,3 shelters open. Water rescues in progress.,emergency response status
+17,Harbor District,road closure,Main Street closed between 2st Avenue and 10th Avenue.,road closure
+18,Cedar River,river height,9.3 feet at the Cedar River gauge and steady,river height
+18,Cedar River,warning issue time,Flood warning issued at 9:54 a.m. local time.,warning issue time
+18,Cedar River,emergency response status,1 shelters open. Water rescues on standby.,emergency response status
+18,Cedar River,road closure,Main Street closed between 3st Avenue and 5th Avenue.,road closure
+18,North Fork,river height,9.0 feet at the North Fork gauge and steady,river height
+18,North Fork,warning issue time,Flood warning issued at 9:54 a.m. local time.,warning issue time
+18,North Fork,emergency response status,1 shelters open. Water rescues on standby.,emergency response status
+18,North Fork,road closure,Main Street closed between 3st Avenue and 5th Avenue.,road closure
+18,Mill Creek,river height,9.0 feet at the Mill Creek gauge and steady,river height
+18,Mill Creek,warning issue time,Flood warning issued at 9:54 a.m. local time.,warning issue time
+18,Mill Creek,emergency response status,1 shelters open. Water rescues on standby.,emergency response status
+18,Mill Creek,road closure,Main Street closed between 3st Avenue and 5th Avenue.,road closure
+18,Black Creek,river height,9.3 feet at the Black Creek gauge and steady,river height
+18,Black Creek,warning issue time,Flood warning issued at 9:54 a.m. local time.,warning issue time
+18,Black Creek,emergency response status,1 shelters open. Water rescues on standby.,emergency response status
+18,Black Creek,road closure,Main Street closed between 3st Avenue and 5th Avenue.,road closure
+18,East Branch,river height,9.3 feet at the East Branch gauge and steady,river height
+18,East Branch,warning issue time,Flood warning issued at 9:54 a.m. local time.,warning issue time
+18,East Branch,emergency response status,1 shelters open. Water rescues on standby.,emergency response status
+18,East Branch,road closure,Main Street closed between 3st Avenue and 5th Avenue.,road closure
+18,Harbor District,river height,9.0 feet at the Harbor District gauge and steady,river height
+18,Harbor District,warning issue time,Flood warning issued at 9:54 a.m. local time.,warning issue time
+18,Harbor District,emergency response status,1 shelters open. Water rescues on standby.,emergency response status
+18,Harbor District,road closure,Main Street closed between 3st Avenue and 5th Avenue.,road closure
+19,Cedar River,river height,10.3 feet at the Cedar River gauge and steady,river height
+19,Cedar River,warning issue time,Flood warning issued at 10:57 a.m. local time.,warning issue time
+19,Cedar River,emergency response status,2 shelters open. Water rescues in progress.,emergency response status
+19,Cedar River,road closure,Main Street closed between 4st Avenue and 6th Avenue.,road closure
+19,North Fork,river height,10.0 feet at the North Fork gauge and steady,river height
+19,North Fork,warning issue time,Flood warning issued at 10:57 a.m. local time.,warning issue time
+19,North Fork,emergency response status,2 shelters open. Water rescues in progress.,emergency response status
+19,North Fork,road closure,Main Street closed between 4st Avenue and 6th Avenue.,road closure
+19,Mill Creek,river height,10.0 feet at the Mill Creek gauge and steady,river height
+19,Mill Creek,warning issue time,Flood warning issued at 10:57 a.m. local time.,warning issue time
+19,Mill Creek,emergency response status,2 shelters open. Water rescues in progress.,emergency response status
+19,Mill Creek,road closure,Main Street closed between 4st Avenue and 6th Avenue.,road closure
+19,Black Creek,river height,10.3 feet at the Black Creek gauge and steady,river height
+19,Black Creek,warning issue time,Flood warning issued at 10:57 a.m. local time.,warning issue time
+19,Black Creek,emergency response status,2 shelters open. Water rescues in progress.,emergency response status
+19,Black Creek,road closure,Main Street closed between 4st Avenue and 6th Avenue.,road closure
+19,East Branch,river height,10.3 feet at the East Branch gauge and steady,river height
+19,East Branch,warning issue time,Flood warning issued at 10:57 a.m. local time.,warning issue time
+19,East Branch,emergency response status,2 shelters open. Water rescues in progress.,emergency response status
+19,East Branch,road closure,Main Street closed between 4st Avenue and 6th Avenue.,road closure
+19,Harbor District,river height,10.0 feet at the Harbor District gauge and steady,river height
+19,Harbor District,warning issue time,Flood warning issued at 10:57 a.m. local time.,warning issue time
+19,Harbor District,emergency response status,2 shelters open. Water rescues in progress.,emergency response status
+19,Harbor District,road closure,Main Street closed between 4st Avenue and 6th Avenue.,road closure
+20,Cedar River,river height,11.3 feet at the Cedar River gauge and rising,river height
+20,Cedar River,warning issue time,Flood warning issued at 11:00 a.m. local time.,warning issue time
+20,Cedar River,emergency response status,3 shelters open. Water rescues on standby. Evacuation recommended below 14th Avenue.,emergency response status
+20,Cedar River,road closure,Main Street closed between 1st Avenue and 7th Avenue.,road closure
+20,North Fork,river height,11.0 feet at the North Fork gauge and rising,river height
+20,North Fork,warning issue time,Flood warning issued at 11:00 a.m. local time.,warning issue time
+20,North Fork,emergency response status,3 shelters open. Water rescues on standby. Evacuation recommended below 14th Avenue.,emergency response status
+20,North Fork,road closure,Main Street closed between 1st Avenue and 7th Avenue.,road closure
+20,Mill Creek,river height,11.0 feet at the Mill Creek gauge and rising,river height
+20,Mill Creek,warning issue time,Flood warning issued at 11:00 a.m. local time.,warning issue time
+20,Mill Creek,emergency response status,3 shelters open. Water rescues on standby. Evacuation recommended below 14th Avenue.,emergency response status
+20,Mill Creek,road closure,Main Street closed between 1st Avenue and 7th Avenue.,road closure
+20,Black Creek,river height,11.3 feet at the Black Creek gauge and rising,river height
+20,Black Creek,warning issue time,Flood warning issued at 11:00 a.m. local time.,warning issue time
+20,Black Creek,emergency response status,3 shelters open. Water rescues on standby. Evacuation recommended below 14th Avenue.,emergency response status
+20,Black Creek,road closure,Main Street closed between 1st Avenue and 7th Avenue.,road closure
+20,East Branch,river height,11.3 feet at the East Branch gauge and rising,river height
+20,East Branch,warning issue time,Flood warning issued at 11:00 a.m. local time.,warning issue time
+20,East Branch,emergency response status,3 shelters open. Water rescues on standby. Evacuation recommended below 14th Avenue.,emergency response status
+20,East Branch,road closure,Main Street closed between 1st Avenue and 7th Avenue.,road closure
+20,Harbor District,river height,11.0 feet at the Harbor District gauge and rising,river height
+20,Harbor District,warning issue time,Flood warning issued at 11:00 a.m. local time.,warning issue time
+20,Harbor District,emergency response status,3 shelters open. Water rescues on standby. Evacuation recommended below 14th Avenue.,emergency response status
+20,Harbor District,road closure,Main Street closed between 1st Avenue and 7th Avenue.,road closure
+21,Cedar River,river height,12.3 feet at the Cedar River gauge and steady,river height
+21,Cedar River,warning issue time,Flood warning issued at 5:03 a.m. local time.,warning issue time
+21,Cedar River,emergency response status,1 shelters open. Water rescues in progress.,emergency response status
+21,Cedar River,road closure,Main Street closed between 2st Avenue and 8th Avenue.,road closure
+21,North Fork,river height,12.0 feet at the North Fork gauge and steady,river height
+21,North Fork,warning issue time,Flood warning issued at 5:03 a.m. local time.,warning issue time
+21,North Fork,emergency response status,1 shelters open. Water rescues in progress.,emergency response status
+21,North Fork,road closure,Main Street closed between 2st Avenue and 8th Avenue.,road closure
+21,Mill Creek,river height,12.0 feet at the Mill Creek gauge and steady,river height
+21,Mill Creek,warning issue time,Flood warning issued at 5:03 a.m. local time.,warning issue time
+21,Mill Creek,emergency response status,1 shelters open. Water rescues in progress.,emergency response status
+21,Mill Creek,road closure,Main Street closed between 2st Avenue and 8th Avenue.,road closure
+21,Black Creek,river height,12.3 feet at the Black Creek gauge and steady,river height
+21,Black Creek,warning issue time,Flood warning issued at 5:03 a.m. local time.,warning issue time
+21,Black Creek,emergency response status,1 shelters open. Water rescues in progress.,emergency response status
+21,Black Creek,road closure,Main Street closed between 2st Avenue and 8th Avenue.,road closure
+21,East Branch,river height,12.3 feet at the East Branch gauge and steady,river height
+21,East Branch,warning issue time,Flood warning issued at 5:03 a.m. local time.,warning issue time
+21,East Branch,emergency response status,1 shelters open. Water rescues in progress.,emergency response status
+21,East Branch,road closure,Main Street closed between 2st Avenue and 8th Avenue.,road closure
+21,Harbor District,river height,12.0 feet at the Harbor District gauge and steady,river height
+21,Harbor District,warning issue time,Flood warning issued at 5:03 a.m. local time.,warning issue time
+21,Harbor District,emergency response status,1 shelters open. Water rescues in progress.,emergency response status
+21,Harbor District,road closure,Main Street closed between 2st Avenue and 8th Avenue.,road closure
+22,Cedar River,river height,13.3 feet at the Cedar River gauge and falling,river height
+22,Cedar River,warning issue time,Flood warning issued at 6:06 a.m. local time.,warning issue time
+22,Cedar River,emergency response status,2 shelters open. Water rescues on standby.,emergency response status
+22,Cedar River,road closure,Main Street closed between 3st Avenue and 9th Avenue.,road closure
+22,North Fork,river height,13.0 feet at the North Fork gauge and falling,river height
+22,North Fork,warning issue time,Flood warning issued at 6:06 a.m. local time.,warning issue time
+22,North Fork,emergency response status,2 shelters open. Water rescues on standby.,emergency response status
+22,North Fork,road closure,Main Street closed between 3st Avenue and 9th Avenue.,road closure
+22,Mill Creek,river height,13.0 feet at the Mill Creek gauge and falling,river height
+22,Mill Creek,warning issue time,Flood warning issued at 6:06 a.m. local time.,warning issue time
+22,Mill Creek,emergency response status,2 shelters open. Water rescues on standby.,emergency response status
+22,Mill Creek,road closure,Main Street closed between 3st Avenue and 9th Avenue.,road closure
+22,Black Creek,river height,13.3 feet at the Black Creek gauge and falling,river height
+22,Black Creek,warning issue time,Flood warning issued at 6:06 a.m. local time.,warning issue time
+22,Black Creek,emergency response status,2 shelters open. Water rescues on standby.,emergency response status
+22,Black Creek,road closure,Main Street closed between 3st Avenue and 9th Avenue.,road closure
+22,East Branch,river height,13.3 feet at the East Branch gauge and falling,river height
+22,East Branch,warning issue time,Flood warning issued at 6:06 a.m. local time.,warning issue time
+22,East Branch,emergency response status,2 shelters open. Water rescues on standby.,emergency response status
+22,East Branch,road closure,Main Street closed between 3st Avenue and 9th Avenue.,road closure
+22,Harbor District,river height,13.0 feet at the Harbor District gauge and falling,river height
+22,Harbor District,warning issue time,Flood warning issued at 6:06 a.m. local time.,warning issue time
+22,Harbor District,emergency response status,2 shelters open. Water rescues on standby.,emergency response status
+22,Harbor District,road closure,Main Street closed between 3st Avenue and 9th Avenue.,road closure
+23,Cedar River,river height,14.3 feet at the Cedar River gauge and steady,river height
+23,Cedar River,warning issue time,Flood warning issued at 7:09 a.m. local time.,warning issue time
+23,Cedar River,emergency response status,3 shelters open. Water rescues in progress.,emergency response status
+23,Cedar River,road closure,Main Street closed between 4st Avenue and 10th Avenue.,road closure
+23,North Fork,river height,14.0 feet at the North Fork gauge and steady,river height
+23,North Fork,warning issue time,Flood warning issued at 7:09 a.m. local time.,warning issue time
+23,North Fork,emergency response status,3 shelters open. Water rescues in progress.,emergency response status
+23,North Fork,road closure,Main Street closed between 4st Avenue and 10th Avenue.,road closure
+23,Mill Creek,river height,14.0 feet at the Mill Creek gauge and steady,river height
+23,Mill Creek,warning issue time,Flood warning issued at 7:09 a.m. local time.,warning issue time
+23,Mill Creek,emergency response status,3 shelters open. Water rescues in progress.,emergency response status
+23,Mill Creek,road closure,Main Street closed between 4st Avenue and 10th Avenue.,road closure
+23,Black Creek,river height,14.3 feet at the Black Creek gauge and steady,river height
+23,Black Creek,warning issue time,Flood warning issued at 7:09 a.m. local time.,warning issue time
+23,Black Creek,emergency response status,3 shelters open. Water rescues in progress.,emergency response status
+23,Black Creek,road closure,Main Street closed between 4st Avenue and 10th Avenue.,road closure
+23,East Branch,river height,14.3 feet at the East Branch gauge and steady,river height
+23,East Branch,warning issue time,Flood warning issued at 7:09 a.m. local time.,warning issue time
+23,East Branch,emergency response status,3 shelters open. Water rescues in progress.,emergency response status
+23,East Branch,road closure,Main Street closed between 4st Avenue and 10th Avenue.,road closure
+23,Harbor District,river height,14.0 feet at the Harbor District gauge and steady,river height
+23,Harbor District,warning issue time,Flood warning issued at 7:09 a.m. local time.,warning issue time
+23,Harbor District,emergency response status,3 shelters open. Water rescues in progress.,emergency response status
+23,Harbor District,road closure,Main Street closed between 4st Avenue and 10th Avenue.,road closure
+24,Cedar River,river height,15.3 feet at the Cedar River gauge and steady,river height
+24,Cedar River,warning issue time,Flood warning issued at 8:12 a.m. local time.,warning issue time
+24,Cedar River,emergency response status,1 shelters open. Water rescues on standby. Evacuation recommended below 10th Avenue.,emergency response status
+24,Cedar River,road closure,Main Street closed between 1st Avenue and 5th Avenue.,road closure
+24,North Fork,river height,15.0 feet at the North Fork gauge and steady,river height
+24,North Fork,warning issue time,Flood warning issued at 8:12 a.m. local time.,warning issue time
+24,North Fork,emergency response status,1 shelters open. Water rescues on standby. Evacuation recommended below 10th Avenue.,emergency response status
+24,North Fork,road closure,Main Street closed between 1st Avenue and 5th Avenue.,road closure
+24,Mill Creek,river height,15.0 feet at the Mill Creek gauge and steady,river height
+24,Mill Creek,warning issue time,Flood warning issued at 8:12 a.m. local time.,warning issue time
+24,Mill Creek,emergency response status,1 shelters open. Water rescues on standby. Evacuation recommended below 10th Avenue.,emergency response status
+24,Mill Creek,road closure,Main Street closed between 1st Avenue and 5th Avenue.,road closure
+24,Black Creek,river height,15.3 feet at the Black Creek gauge and steady,river height
+24,Black Creek,warning issue time,Flood warning issued at 8:12 a.m. local time.,warning issue time
+24,Black Creek,emergency response status,1 shelters open. Water rescues on standby. Evacuation recommended below 10th Avenue.,emergency response status
+24,Black Creek,road closure,Main Street closed between 1st Avenue and 5th Avenue.,road closure
+24,East Branch,river height,15.3 feet at the East Branch gauge and steady,river height
+24,East Branch,warning issue time,Flood warning issued at 8:12 a.m. local time.,warning issue time
+24,East Branch,emergency response status,1 shelters open. Water rescues on standby. Evacuation recommended below 10th Avenue.,emergency response status
+24,East Branch,road closure,Main Street closed between 1st Avenue and 5th Avenue.,road closure
+24,Harbor District,river height,15.0 feet at the Harbor District gauge and steady,river height
+24,Harbor District,warning issue time,Flood warning issued at 8:12 a.m. local time.,warning issue time
+24,Harbor District,emergency response status,1 shelters open. Water rescues on standby. Evacuation recommended below 10th Avenue.,emergency response status
+24,Harbor District,road closure,Main Street closed between 1st Avenue and 5th Avenue.,road closure
+25,Cedar River,river height,16.3 feet at the Cedar River gauge and rising,river height
+25,Cedar River,warning issue time,Flood warning issued at 9:15 a.m. local time.,warning issue time
+25,Cedar River,emergency response status,2 shelters open. Water rescues in progress.,emergency response status
+25,Cedar River,road closure,Main Street closed between 2st Avenue and 6th Avenue.,road closure
+25,North Fork,river height,16.0 feet at the North Fork gauge and rising,river height
+25,North Fork,warning issue time,Flood warning issued at 9:15 a.m. local time.,warning issue time
+25,North Fork,emergency response status,2 shelters open. Water rescues in progress.,emergency response status
+25,North Fork,road closure,Main Street closed between 2st Avenue and 6th Avenue.,road closure
+25,Mill Creek,river height,16.0 feet at the Mill Creek gauge and rising,river height
+25,Mill Creek,warning issue time,Flood warning issued at 9:15 a.m. local time.,warning issue time
+25,Mill Creek,emergency response status,2 shelters open. Water rescues in progress.,emergency response status
+25,Mill Creek,road closure,Main Street closed between 2st Avenue and 6th Avenue.,road closure
+25,Black Creek,river height,16.3 feet at the Black Creek gauge and rising,river height
+25,Black Creek,warning issue time,Flood warning issued at 9:15 a.m. local time.,warning issue time
+25,Black Creek,emergency response status,2 shelters open. Water rescues in progress.,emergency response status
+25,Black Creek,road closure,Main Street closed between 2st Avenue and 6th Avenue.,road closure
+25,East Branch,river height,16.3 feet at the East Branch gauge and rising,river height
+25,East Branch,warning issue time,Flood warning issued at 9:15 a.m. local time.,warning issue time
+25,East Branch,emergency response status,2 shelters open. Water rescues in progress.,emergency response status
+25,East Branch,road closure,Main Street closed between 2st Avenue and 6th Avenue.,road closure
+25,Harbor District,river height,16.0 feet at the Harbor District gauge and rising,river height
+25,Harbor District,warning issue time,Flood warning issued at 9:15 a.m. local time.,warning issue time
+25,Harbor District,emergency response status,2 shelters open. Water rescues in progress.,emergency response status
+25,Harbor District,road closure,Main Street closed between 2st Avenue and 6th Avenue.,road closure
+26,Cedar River,river height,17.3 feet at the Cedar River gauge and steady,river height
+26,Cedar River,warning issue time,Flood warning issued at 10:18 a.m. local time.,warning issue time
+26,Cedar River,emergency response status,3 shelters open. Water rescues on standby.,emergency response status
+26,Cedar River,road closure,Main Street closed between 3st Avenue and 7th Avenue.,road closure
+26,North Fork,river height,17.0 feet at the North Fork gauge and steady,river height
+26,North Fork,warning issue time,Flood warning issued at 10:18 a.m. local time.,warning issue time
+26,North Fork,emergency response status,3 shelters open. Water rescues on standby.,emergency response status
+26,North Fork,road closure,Main Street closed between 3st Avenue and 7th Avenue.,road closure
+26,Mill Creek,river height,17.0 feet at the Mill Creek gauge and steady,river height
+26,Mill Creek,warning issue time,Flood warning issued at 10:18 a.m. local time.,warning issue time
+26,Mill Creek,emergency response status,3 shelters open. Water rescues on standby.,emergency response status
+26,Mill Creek,road closure,Main Street closed between 3st Avenue and 7th Avenue.,road closure
+26,Black Creek,river height,17.3 feet at the Black Creek gauge and steady,river height
+26,Black Creek,warning issue time,Flood warning issued at 10:18 a.m. local time.,warning issue time
+26,Black Creek,emergency response status,3 shelters open. Water rescues on standby.,emergency response status
+26,Black Creek,road closure,Main Street closed between 3st Avenue and 7th Avenue.,road closure
+26,East Branch,river height,17.3 feet at the East Branch gauge and steady,river height
+26,East Branch,warning issue time,Flood warning issued at 10:18 a.m. local time.,warning issue time
+26,East Branch,emergency response status,3 shelters open. Water rescues on standby.,emergency response status
+26,East Branch,road closure,Main Street closed between 3st Avenue and 7th Avenue.,road closure
+26,Harbor District,river height,17.0 feet at the Harbor District gauge and steady,river height
+26,Harbor District,warning issue time,Flood warning issued at 10:18 a.m. local time.,warning issue time
+26,Harbor District,emergency response status,3 shelters open. Water rescues on standby.,emergency response status
+26,Harbor District,road closure,Main Street closed between 3st Avenue and 7th Avenue.,road closure
+27,Cedar River,river height,18.3 feet at the Cedar River gauge and steady,river height
+27,Cedar River,warning issue time,Flood warning issued at 11:21 a.m. local time.,warning issue time
+27,Cedar River,emergency response status,1 shelters open. Water rescues in progress.,emergency response status
+27,Cedar River,road closure,Main Street closed between 4st Avenue and 8th Avenue.,road closure
+27,North Fork,river height,18.0 feet at the North Fork gauge and steady,river height
+27,North Fork,warning issue time,Flood warning issued at 11:21 a.m. local time.,warning issue time
+27,North Fork,emergency response status,1 shelters open. Water rescues in progress.,emergency response status
+27,North Fork,road closure,Main Street closed between 4st Avenue and 8th Avenue.,road closure
+27,Mill Creek,river height,18.0 feet at the Mill Creek gauge and steady,river height
+27,Mill Creek,warning issue time,Flood warning issued at 11:21 a.m. local time.,warning issue time
+27,Mill Creek,emergency response status,1 shelters open. Water rescues in progress.,emergency response status
+27,Mill Creek,road closure,Main Street closed between 4st Avenue and 8th Avenue.,road closure
+27,Black Creek,river height,18.3 feet at the Black Creek gauge and steady,river height
+27,Black Creek,warning issue time,Flood warning issued at 11:21 a.m. local time.,warning issue time
+27,Black Creek,emergency response status,1 shelters open. Water rescues in progress.,emergency response status
+27,Black Creek,road closure,Main Street closed between 4st Avenue and 8th Avenue.,road closure
+27,East Branch,river height,18.3 feet at the East Branch gauge and steady,river height
+27,East Branch,warning issue time,Flood warning issued at 11:21 a.m. local time.,warning issue time
+27,East Branch,emergency response status,1 shelters open. Water rescues in progress.,emergency response status
+27,East Branch,road closure,Main Street closed between 4st Avenue and 8th Avenue.,road closure
+27,Harbor District,river height,18.0 feet at the Harbor District gauge and steady,river height
+27,Harbor District,warning issue time,Flood warning issued at 11:21 a.m. local time.,warning issue time
+27,Harbor District,emergency response status,1 shelters open. Water rescues in progress.,emergency response status
+27,Harbor District,road closure,Main Street closed between 4st Avenue and 8th Avenue.,road closure
+28,Cedar River,river height,19.3 feet at the Cedar River gauge and steady,river height
+28,Cedar River,warning issue time,Flood warning issued at 5:24 a.m. local time.,warning issue time
+28,Cedar River,emergency response status,2 shelters open. Water rescues on standby. Evacuation recommended below 14th Avenue.,emergency response status
+28,Cedar River,road closure,Main Street closed between 1st Avenue and 9th Avenue.,road closure
+28,North Fork,river height,19.0 feet at the North Fork gauge and steady,river height
+28,North Fork,warning issue time,Flood warning issued at 5:24 a.m. local time.,warning issue time
+28,North Fork,emergency response status,2 shelters open. Water rescues on standby. Evacuation recommended below 14th Avenue.,emergency response status
+28,North Fork,road closure,Main Street closed between 1st Avenue and 9th Avenue.,road closure
+28,Mill Creek,river height,19.0 feet at the Mill Creek gauge and steady,river height
+28,Mill Creek,warning issue time,Flood warning issued at 5:24 a.m. local time.,warning issue time
+28,Mill Creek,emergency response status,2 shelters open. Water rescues on standby. Evacuation recommended below 14th Avenue.,emergency response status
+28,Mill Creek,road closure,Main Street closed between 1st Avenue and 9th Avenue.,road closure
+28,Black Creek,river height,19.3 feet at the Black Creek gauge and steady,river height
+28,Black Creek,warning issue time,Flood warning issued at 5:24 a.m. local time.,warning issue time
+28,Black Creek,emergency response status,2 shelters open. Water rescues on standby. Evacuation recommended below 14th Avenue.,emergency response status
+28,Black Creek,road closure,Main Street closed between 1st Avenue and 9th Avenue.,road closure
+28,East Branch,river height,19.3 feet at the East Branch gauge and steady,river height
+28,East Branch,warning issue time,Flood warning issued at 5:24 a.m. local time.,warning issue time
+28,East Branch,emergency response status,2 shelters open. Water rescues on standby. Evacuation recommended below 14th Avenue.,emergency response status
+28,East Branch,road closure,Main Street closed between 1st Avenue and 9th Avenue.,road closure
+28,Harbor District,river height,19.0 feet at the Harbor District gauge and steady,river height
+28,Harbor District,warning issue time,Flood warning issued at 5:24 a.m. local time.,warning issue time
+28,Harbor District,emergency response status,2 shelters open. Water rescues on standby. Evacuation recommended below 14th Avenue.,emergency response status
+28,Harbor District,road closure,Main Street closed between 1st Avenue and 9th Avenue.,road closure
+29,Cedar River,river height,20.3 feet at the Cedar River gauge and steady,river height
+29,Cedar River,warning issue time,Flood warning issued at 6:27 a.m. local time.,warning issue time
+29,Cedar River,emergency response status,3 shelters open. Water rescues in progress.,emergency response status
+29,Cedar River,road closure,Main Street closed between 2st Avenue and 10th Avenue.,road closure
+29,North Fork,river height,20.0 feet at the North Fork gauge and steady,river height
+29,North Fork,warning issue time,Flood warning issued at 6:27 a.m. local time.,warning issue time
+29,North Fork,emergency response status,3 shelters open. Water rescues in progress.,emergency response status
+29,North Fork,road closure,Main Street closed between 2st Avenue and 10th Avenue.,road closure
+29,Mill Creek,river height,20.0 feet at the Mill Creek gauge and steady,river height
+29,Mill Creek,warning issue time,Flood warning issued at 6:27 a.m. local time.,warning issue time
+29,Mill Creek,emergency response status,3 shelters open. Water rescues in progress.,emergency response status
+29,Mill Creek,road closure,Main Street closed between 2st Avenue and 10th Avenue.,road closure
+29,Black Creek,river height,20.3 feet at the Black Creek gauge and steady,river height
+29,Black Creek,warning issue time,Flood warning issued at 6:27 a.m. local time.,warning issue time
+29,Black Creek,emergency response status,3 shelters open. Water rescues in progress.,emergency response status
+29,Black Creek,road closure,Main Street closed between 2st Avenue and 10th Avenue.,road closure
+29,East Branch,river height,20.3 feet at the East Branch gauge and steady,river height
+29,East Branch,warning issue time,Flood warning issued at 6:27 a.m. local time.,warning issue time
+29,East Branch,emergency response status,3 shelters open. Water rescues in progress.,emergency response status
+29,East Branch,road closure,Main Street closed between 2st Avenue and 10th Avenue.,road closure
+29,Harbor District,river height,20.0 feet at the Harbor District gauge and steady,river height
+29,Harbor District,warning issue time,Flood warning issued at 6:27 a.m. local time.,warning issue time
+29,Harbor District,emergency response status,3 shelters open. Water rescues in progress.,emergency response status
+29,Harbor District,road closure,Main Street closed between 2st Avenue and 10th Avenue.,road closure
+30,Cedar River,river height,21.3 feet at the Cedar River gauge and rising,river height
+30,Cedar River,warning issue time,Flood warning issued at 7:30 a.m. local time.,warning issue time
+30,Cedar River,emergency response status,1 shelters open. Water rescues on standby.,emergency response status
+30,Cedar River,road closure,Main Street closed between 3st Avenue and 5th Avenue.,road closure
+30,North Fork,river height,21.0 feet at the North Fork gauge and rising,river height
+30,North Fork,warning issue time,Flood warning issued at 7:30 a.m. local time.,warning issue time
+30,North Fork,emergency response status,1 shelters open. Water rescues on standby.,emergency response status
+30,North Fork,road closure,Main Street closed between 3st Avenue and 5th Avenue.,road closure
+30,Mill Creek,river height,21.0 feet at the Mill Creek gauge and rising,river height
+30,Mill Creek,warning issue time,Flood warning issued at 7:30 a.m. local time.,warning issue time
+30,Mill Creek,emergency response status,1 shelters open. Water rescues on standby.,emergency response status
+30,Mill Creek,road closure,Main Street closed between 3st Avenue and 5th Avenue.,road closure
+30,Black Creek,river height,21.3 feet at the Black Creek gauge and rising,river height
+30,Black Creek,warning issue time,Flood warning issued at 7:30 a.m. local time.,warning issue time
+30,Black Creek,emergency response status,1 shelters open. Water rescues on standby.,emergency response status
+30,Black Creek,road closure,Main Street closed between 3st Avenue and 5th Avenue.,road closure
+30,East Branch,river height,21.3 feet at the East Branch gauge and rising,river height
+30,East Branch,warning issue time,Flood warning issued at 7:30 a.m. local time.,warning issue time
+30,East Branch,emergency response status,1 shelters open. Water rescues on standby.,emergency response status
+30,East Branch,road closure,Main Street closed between 3st Avenue and 5th Avenue.,road closure
+30,Harbor District,river height,21.0 feet at the Harbor District gauge and rising,river height
+30,Harbor District,warning issue time,Flood warning issued at 7:30 a.m. local time.,warning issue time
+30,Harbor District,emergency response status,1 shelters open. Water rescues on standby.,emergency response status
+30,Harbor District,road closure,Main Street closed between 3st Avenue and 5th Avenue.,road closure
+31,Cedar River,river height,22.3 feet at the Cedar River gauge and steady,river height
+31,Cedar River,warning issue time,Flood warning issued at 8:33 a.m. local time.,warning issue time
+31,Cedar River,emergency response status,2 shelters open. Water rescues in progress.,emergency response status
+31,Cedar River,road closure,Main Street closed between 4st Avenue and 6th Avenue.,road closure
+31,North Fork,river height,22.0 feet at the North Fork gauge and steady,river height
+31,North Fork,warning issue time,Flood warning issued at 8:33 a.m. local time.,warning issue time
+31,North Fork,emergency response status,2 shelters open. Water rescues in progress.,emergency response status
+31,North Fork,road closure,Main Street closed between 4st Avenue and 6th Avenue.,road closure
+31,Mill Creek,river height,22.0 feet at the Mill Creek gauge and steady,river height
+31,Mill Creek,warning issue time,Flood warning issued at 8:33 a.m. local time.,warning issue time
+31,Mill Creek,emergency response status,2 shelters open. Water rescues in progress.,emergency response status
+31,Mill Creek,road closure,Main Street closed between 4st Avenue and 6th Avenue.,road closure
+31,Black Creek,river height,22.3 feet at the Black Creek gauge and steady,river height
+31,Black Creek,warning issue time,Flood warning issued at 8:33 a.m. local time.,warning issue time
+31,Black Creek,emergency response status,2 shelters open. Water rescues in progress.,emergency response status
+31,Black Creek,road closure,Main Street closed between 4st Avenue and 6th Avenue.,road closure
+31,East Branch,river height,22.3 feet at the East Branch gauge and steady,river height
+31,East Branch,warning issue time,Flood warning issued at 8:33 a.m. local time.,warning issue time
+31,East Branch,emergency response status,2 shelters open. Water rescues in progress.,emergency response status
+31,East Branch,road closure,Main Street closed between 4st Avenue and 6th Avenue.,road closure
+31,Harbor District,river height,22.0 feet at the Harbor District gauge and steady,river height
+31,Harbor District,warning issue time,Flood warning issued at 8:33 a.m. local time.,warning issue time
+31,Harbor District,emergency response status,2 shelters open. Water rescues in progress.,emergency response status
+31,Harbor District,road closure,Main Street closed between 4st Avenue and 6th Avenue.,road closure
+32,Cedar River,river height,23.3 feet at the Cedar River gauge and steady,river height
+32,Cedar River,warning issue time,Flood warning issued at 9:36 a.m. local time.,warning issue time
+32,Cedar River,emergency response status,3 shelters open. Water rescues on standby. Evacuation recommended below 10th Avenue.,emergency response status
+32,Cedar River,road closure,Main Street closed between 1st Avenue and 7th Avenue.,road closure
+32,North Fork,river height,23.0 feet at the North Fork gauge and steady,river height
+32,North Fork,warning issue time,Flood warning issued at 9:36 a.m. local time.,warning issue time
+32,North Fork,emergency response status,3 shelters open. Water rescues on standby. Evacuation recommended below 10th Avenue.,emergency response status
+32,North Fork,road closure,Main Street closed between 1st Avenue and 7th Avenue.,road closure
+32,Mill Creek,river height,23.0 feet at the Mill Creek gauge and steady,river height
+32,Mill Creek,warning issue time,Flood warning issued at 9:36 a.m. local time.,warning issue time
+32,Mill Creek,emergency response status,3 shelters open. Water rescues on standby. Evacuation recommended below 10th Avenue.,emergency response status
+32,Mill Creek,road closure,Main Street closed between 1st Avenue and 7th Avenue.,road closure
+32,Black Creek,river height,23.3 feet at the Black Creek gauge and steady,river height
+32,Black Creek,warning issue time,Flood warning issued at 9:36 a.m. local time.,warning issue time
+32,Black Creek,emergency response status,3 shelters open. Water rescues on standby. Evacuation recommended below 10th Avenue.,emergency response status
+32,Black Creek,road closure,Main Street closed between 1st Avenue and 7th Avenue.,road closure
+32,East Branch,river height,23.3 feet at the East Branch gauge and steady,river height
+32,East Branch,warning issue time,Flood warning issued at 9:36 a.m. local time.,warning issue time
+32,East Branch,emergency response status,3 shelters open. Water rescues on standby. Evacuation recommended below 10th Avenue.,emergency response status
+32,East Branch,road closure,Main Street closed between 1st Avenue and 7th Avenue.,road closure
+32,Harbor District,river height,23.0 feet at the Harbor District gauge and steady,river height
+32,Harbor District,warning issue time,Flood warning issued at 9:36 a.m. local time.,warning issue time
+32,Harbor District,emergency response status,3 shelters open. Water rescues on standby. Evacuation recommended below 10th Avenue.,emergency response status
+32,Harbor District,road closure,Main Street closed between 1st Avenue and 7th Avenue.,road closure
+33,Cedar River,river height,24.3 feet at the Cedar River gauge and falling,river height
+33,Cedar River,warning issue time,Flood warning issued at 10:39 a.m. local time.,warning issue time
+33,Cedar River,emergency response status,1 shelters open. Water rescues in progress.,emergency response status
+33,Cedar River,road closure,Main Street closed between 2st Avenue and 8th Avenue.,road closure
+33,North Fork,river height,24.0 feet at the North Fork gauge and falling,river height
+33,North Fork,warning issue time,Flood warning issued at 10:39 a.m. local time.,warning issue time
+33,North Fork,emergency response status,1 shelters open. Water rescues in progress.,emergency response status
+33,North Fork,road closure,Main Street closed between 2st Avenue and 8th Avenue.,road closure
+33,Mill Creek,river height,24.0 feet at the Mill Creek gauge and falling,river height
+33,Mill Creek,warning issue time,Flood warning issued at 10:39 a.m. local time.,warning issue time
+33,Mill Creek,emergency response status,1 shelters open. Water rescues in progress.,emergency response status
+33,Mill Creek,road closure,Main Street closed between 2st Avenue and 8th Avenue.,road closure
+33,Black Creek,river height,24.3 feet at the Black Creek gauge and falling,river height
+33,Black Creek,warning issue time,Flood warning issued at 10:39 a.m. local time.,warning issue time
+33,Black Creek,emergency response status,1 shelters open. Water rescues in progress.,emergency response status
+33,Black Creek,road closure,Main Street closed between 2st Avenue and 8th Avenue.,road closure
+33,East Branch,river height,24.3 feet at the East Branch gauge and falling,river height
+33,East Branch,warning issue time,Flood warning issued at 10:39 a.m. local time.,warning issue time
+33,East Branch,emergency response status,1 shelters open. Water rescues in progress.,emergency response status
+33,East Branch,road closure,Main Street closed between 2st Avenue and 8th Avenue.,road closure
+33,Harbor District,river height,24.0 feet at the Harbor District gauge and falling,river height
+33,Harbor District,warning issue time,Flood warning issued at 10:39 a.m. local time.,warning issue time
+33,Harbor District,emergency response status,1 shelters open. Water rescues in progress.,emergency response status
+33,Harbor District,road closure,Main Street closed between 2st Avenue and 8th Avenue.,road closure
+34,Cedar River,river height,8.3 feet at the Cedar River gauge and steady,river height
+34,Cedar River,warning issue time,Flood warning issued at 11:42 a.m. local time.,warning issue time
+34,Cedar River,emergency response status,2 shelters open. Water rescues on standby.,emergency response status
+34,Cedar River,road closure,Main Street closed between 3st Avenue and 9th Avenue.,road closure
+34,North Fork,river height,8.0 feet at the North Fork gauge and steady,river height
+34,North Fork,warning issue time,Flood warning issued at 11:42 a.m. local time.,warning issue time
+34,North Fork,emergency response status,2 shelters open. Water rescues on standby.,emergency response status
+34,North Fork,road closure,Main Street closed between 3st Avenue and 9th Avenue.,road closure
+34,Mill Creek,river height,8.0 feet at the Mill Creek gauge and steady,river height
+34,Mill Creek,warning issue time,Flood warning issued at 11:42 a.m. local time.,warning issue time
+34,Mill Creek,emergency response status,2 shelters open. Water rescues on standby.,emergency response status
+34,Mill Creek,road closure,Main Street closed between 3st Avenue and 9th Avenue.,road closure
+34,Black Creek,river height,8.3 feet at the Black Creek gauge and steady,river height
+34,Black Creek,warning issue time,Flood warning issued at 11:42 a.m. local time.,warning issue time
+34,Black Creek,emergency response status,2 shelters open. Water rescues on standby.,emergency response status
+34,Black Creek,road closure,Main Street closed between 3st Avenue and 9th Avenue.,road closure
+34,East Branch,river height,8.3 feet at the East Branch gauge and steady,river height
+34,East Branch,warning issue time,Flood warning issued at 11:42 a.m. local time.,warning issue time
+34,East Branch,emergency response status,2 shelters open. Water rescues on standby.,emergency response status
+34,East Branch,road closure,Main Street closed between 3st Avenue and 9th Avenue.,road closure
+34,Harbor District,river height,8.0 feet at the Harbor District gauge and steady,river height
+34,Harbor District,warning issue time,Flood warning issued at 11:42 a.m. local time.,warning issue time
+34,Harbor District,emergency response status,2 shelters open. Water rescues on standby.,emergency response status
+34,Harbor District,road closure,Main Street closed between 3st Avenue and 9th Avenue.,road closure
+35,Cedar River,river height,9.3 feet at the Cedar River gauge and rising,river height
+35,Cedar River,warning issue time,Flood warning issued at 5:45 a.m. local time.,warning issue time
+35,Cedar River,emergency response status,3 shelters open. Water rescues in progress.,emergency response status
+35,Cedar River,road closure,Main Street closed between 4st Avenue and 10th Avenue.,road closure
+35,North Fork,river height,9.0 feet at the North Fork gauge and rising,river height
+35,North Fork,warning issue time,Flood warning issued at 5:45 a.m. local time.,warning issue time
+35,North Fork,emergency response status,3 shelters open. Water rescues in progress.,emergency response status
+35,North Fork,road closure,Main Street closed between 4st Avenue and 10th Avenue.,road closure
+35,Mill Creek,river height,9.0 feet at the Mill Creek gauge and rising,river height
+35,Mill Creek,warning issue time,Flood warning issued at 5:45 a.m. local time.,warning issue time
+35,Mill Creek,emergency response status,3 shelters open. Water rescues in progress.,emergency response status
+35,Mill Creek,road closure,Main Street closed between 4st Avenue and 10th Avenue.,road closure
+35,Black Creek,river height,9.3 feet at the Black Creek gauge and rising,river height
+35,Black Creek,warning issue time,Flood warning issued at 5:45 a.m. local time.,warning issue time
+35,Black Creek,emergency response status,3 shelters open. Water rescues in progress.,emergency response status
+35,Black Creek,road closure,Main Street closed between 4st Avenue and 10th Avenue.,road closure
+35,East Branch,river height,9.3 feet at the East Branch gauge and rising,river height
+35,East Branch,warning issue time,Flood warning issued at 5:45 a.m. local time.,warning issue time
+35,East Branch,emergency response status,3 shelters open. Water rescues in progress.,emergency response status
+35,East Branch,road closure,Main Street closed between 4st Avenue and 10th Avenue.,road closure
+35,Harbor District,river height,9.0 feet at the Harbor District gauge and rising,river height
+35,Harbor District,warning issue time,Flood warning issued at 5:45 a.m. local time.,warning issue time
+35,Harbor District,emergency response status,3 shelters open. Water rescues in progress.,emergency response status
+35,Harbor District,road closure,Main Street closed between 4st Avenue and 10th Avenue.,road closure
+36,Cedar River,river height,10.3 feet at the Cedar River gauge and steady,river height
+36,Cedar River,warning issue time,Flood warning issued at 6:48 a.m. local time.,warning issue time
+36,Cedar River,emergency response status,1 shelters open. Water rescues on standby. Evacuation recommended below 14th Avenue.,emergency response status
+36,Cedar River,road closure,Main Street closed between 1st Avenue and 5th Avenue.,road closure
+36,North Fork,river height,10.0 feet at the North Fork gauge and steady,river height
+36,North Fork,warning issue time,Flood warning issued at 6:48 a.m. local time.,warning issue time
+36,North Fork,emergency response status,1 shelters open. Water rescues on standby. Evacuation recommended below 14th Avenue.,emergency response status
+36,North Fork,road closure,Main Street closed between 1st Avenue and 5th Avenue.,road closure
+36,Mill Creek,river height,10.0 feet at the Mill Creek gauge and steady,river height
+36,Mill Creek,warning issue time,Flood warning issued at 6:48 a.m. local time.,warning issue time
+36,Mill Creek,emergency response status,1 shelters open. Water rescues on standby. Evacuation recommended below 14th Avenue.,emergency response status
+36,Mill Creek,road closure,Main Street closed between 1st Avenue and 5th Avenue.,road closure
+36,Black Creek,river height,10.3 feet at the Black Creek gauge and steady,river height
+36,Black Creek,warning issue time,Flood warning issued at 6:48 a.m. local time.,warning issue time
+36,Black Creek,emergency response status,1 shelters open. Water rescues on standby. Evacuation recommended below 14th Avenue.,emergency response status
+36,Black Creek,road closure,Main Street closed between 1st Avenue and 5th Avenue.,road closure
+36,East Branch,river height,10.3 feet at the East Branch gauge and steady,river height
+36,East Branch,warning issue time,Flood warning issued at 6:48 a.m. local time.,warning issue time
+36,East Branch,emergency response status,1 shelters open. Water rescues on standby. Evacuation recommended below 14th Avenue.,emergency response status
+36,East Branch,road closure,Main Street closed between 1st Avenue and 5th Avenue.,road closure
+36,Harbor District,river height,10.0 feet at the Harbor District gauge and steady,river height
+36,Harbor District,warning issue time,Flood warning issued at 6:48 a.m. local time.,warning issue time
+36,Harbor District,emergency response status,1 shelters open. Water rescues on standby. Evacuation recommended below 14th Avenue.,emergency response status
+36,Harbor District,road closure,Main Street closed between 1st Avenue and 5th Avenue.,road closure
+37,Cedar River,river height,11.3 feet at the Cedar River gauge and steady,river height
+37,Cedar River,warning issue time,Flood warning issued at 7:51 a.m. local time.,warning issue time
+37,Cedar River,emergency response status,2 shelters open. Water rescues in progress.,emergency response status
+37,Cedar River,road closure,Main Street closed between 2st Avenue and 6th Avenue.,road closure
+37,North Fork,river height,11.0 feet at the North Fork gauge and steady,river height
+37,North Fork,warning issue time,Flood warning issued at 7:51 a.m. local time.,warning issue time
+37,North Fork,emergency response status,2 shelters open. Water rescues in progress.,emergency response status
+37,North Fork,road closure,Main Street closed between 2st Avenue and 6th Avenue.,road closure
+37,Mill Creek,river height,11.0 feet at the Mill Creek gauge and steady,river height
+37,Mill Creek,warning issue time,Flood warning issued at 7:51 a.m. local time.,warning issue time
+37,Mill Creek,emergency response status,2 shelters open. Water rescues in progress.,emergency response status
+37,Mill Creek,road closure,Main Street closed between 2st Avenue and 6th Avenue.,road closure
+37,Black Creek,river height,11.3 feet at the Black Creek gauge and steady,river height
+37,Black Creek,warning issue time,Flood warning issued at 7:51 a.m. local time.,warning issue time
+37,Black Creek,emergency response status,2 shelters open. Water rescues in progress.,emergency response status
+37,Black Creek,road closure,Main Street closed between 2st Avenue and 6th Avenue.,road closure
+37,East Branch,river height,11.3 feet at the East Branch gauge and steady,river height
+37,East Branch,warning issue time,Flood warning issued at 7:51 a.m. local time.,warning issue time
+37,East Branch,emergency response status,2 shelters open. Water rescues in progress.,emergency response status
+37,East Branch,road closure,Main Street closed between 2st Avenue and 6th Avenue.,road closure
+37,Harbor District,river height,11.0 feet at the Harbor District gauge and steady,river height
+37,Harbor District,warning issue time,Flood warning issued at 7:51 a.m. local time.,warning issue time
+37,Harbor District,emergency response status,2 shelters open. Water rescues in progress.,emergency response status
+37,Harbor District,road closure,Main Street closed between 2st Avenue and 6th Avenue.,road closure
+38,Cedar River,river height,12.3 feet at the Cedar River gauge and steady,river height
+38,Cedar River,warning issue time,Flood warning issued at 8:54 a.m. local time.,warning issue time
+38,Cedar River,emergency response status,3 shelters open. Water rescues on standby.,emergency response status
+38,Cedar River,road closure,Main Street closed between 3st Avenue and 7th Avenue.,road closure
+38,North Fork,river height,12.0 feet at the North Fork gauge and steady,river height
+38,North Fork,warning issue time,Flood warning issued at 8:54 a.m. local time.,warning issue time
+38,North Fork,emergency response status,3 shelters open. Water rescues on standby.,emergency response status
+38,North Fork,road closure,Main Street closed between 3st Avenue and 7th Avenue.,road closure
+38,Mill Creek,river height,12.0 feet at the Mill Creek gauge and steady,river height
+38,Mill Creek,warning issue time,Flood warning issued at 8:54 a.m. local time.,warning issue time
+38,Mill Creek,emergency response status,3 shelters open. Water rescues on standby.,emergency response status
+38,Mill Creek,road closure,Main Street closed between 3st Avenue and 7th Avenue.,road closure
+38,Black Creek,river height,12.3 feet at the Black Creek gauge and steady,river height
+38,Black Creek,warning issue time,Flood warning issued at 8:54 a.m. local time.,warning issue time
+38,Black Creek,emergency response status,3 shelters open. Water rescues on standby.,emergency response status
+38,Black Creek,road closure,Main Street closed between 3st Avenue and 7th Avenue.,road closure
+38,East Branch,river height,12.3 feet at the East Branch gauge and steady,river height
+38,East Branch,warning issue time,Flood warning issued at 8:54 a.m. local time.,warning issue time
+38,East Branch,emergency response status,3 shelters open. Water rescues on standby.,emergency response status
+38,East Branch,road closure,Main Street closed between 3st Avenue and 7th Avenue.,road closure
+38,Harbor District,river height,12.0 feet at the Harbor District gauge and steady,river height
+38,Harbor District,warning issue time,Flood warning issued at 8:54 a.m. local time.,warning issue time
+38,Harbor District,emergency response status,3 shelters open. Water rescues on standby.,emergency response status
+38,Harbor District,road closure,Main Street closed between 3st Avenue and 7th Avenue.,road closure
+39,Cedar River,river height,13.3 feet at the Cedar River gauge and steady,river height
+39,Cedar River,warning issue time,Flood warning issued at 9:57 a.m. local time.,warning issue time
+39,Cedar River,emergency response status,1 shelters open. Water rescues in progress.,emergency response status
+39,Cedar River,road closure,Main Street closed between 4st Avenue and 8th Avenue.,road closure
+39,North Fork,river height,13.0 feet at the North Fork gauge and steady,river height
+39,North Fork,warning issue time,Flood warning issued at 9:57 a.m. local time.,warning issue time
+39,North Fork,emergency response status,1 shelters open. Water rescues in progress.,emergency response status
+39,North Fork,road closure,Main Street closed between 4st Avenue and 8th Avenue.,road closure
+39,Mill Creek,river height,13.0 feet at the Mill Creek gauge and steady,river height
+39,Mill Creek,warning issue time,Flood warning issued at 9:57 a.m. local time.,warning issue time
+39,Mill Creek,emergency response status,1 shelters open. Water rescues in progress.,emergency response status
+39,Mill Creek,road closure,Main Street closed between 4st Avenue and 8th Avenue.,road closure
+39,Black Creek,river height,13.3 feet at the Black Creek gauge and steady,river height
+39,Black Creek,warning issue time,Flood warning issued at 9:57 a.m. local time.,warning issue time
+39,Black Creek,emergency response status,1 shelters open. Water rescues in progress.,emergency response status
+39,Black Creek,road closure,Main Street closed between 4st Avenue and 8th Avenue.,road closure
+39,East Branch,river height,13.3 feet at the East Branch gauge and steady,river height
+39,East Branch,warning issue time,Flood warning issued at 9:57 a.m. local time.,warning issue time
+39,East Branch,emergency response status,1 shelters open. Water rescues in progress.,emergency response status
+39,East Branch,road closure,Main Street closed between 4st Avenue and 8th Avenue.,road closure
+39,Harbor District,river height,13.0 feet at the Harbor District gauge and steady,river height
+39,Harbor District,warning issue time,Flood warning issued at 9:57 a.m. local time.,warning issue time
+39,Harbor District,emergency response status,1 shelters open. Water rescues in progress.,emergency response status
+39,Harbor District,road closure,Main Street closed between 4st Avenue and 8th Avenue.,road closure
+40,Cedar River,river height,14.3 feet at the Cedar River gauge and rising,river height
+40,Cedar River,warning issue time,Flood warning issued at 10:00 a.m. local time.,warning issue time
+40,Cedar River,emergency response status,2 shelters open. Water rescues on standby. Evacuation recommended below 10th Avenue.,emergency response status
+40,Cedar River,road closure,Main Street closed between 1st Avenue and 9th Avenue.,road closure
+40,North Fork,river height,14.0 feet at the North Fork gauge and rising,river height
+40,North Fork,warning issue time,Flood warning issued at 10:00 a.m. local time.,warning issue time
+40,North Fork,emergency response status,2 shelters open. Water rescues on standby. Evacuation recommended below 10th Avenue.,emergency response status
+40,North Fork,road closure,Main Street closed between 1st Avenue and 9th Avenue.,road closure
+40,Mill Creek,river height,14.0 feet at the Mill Creek gauge and rising,river height
+40,Mill Creek,warning issue time,Flood warning issued at 10:00 a.m. local time.,warning issue time
+40,Mill Creek,emergency response status,2 shelters open. Water rescues on standby. Evacuation recommended below 10th Avenue.,emergency response status
+40,Mill Creek,road closure,Main Street closed between 1st Avenue and 9th Avenue.,road closure
+40,Black Creek,river height,14.3 feet at the Black Creek gauge and rising,river height
+40,Black Creek,warning issue time,Flood warning issued at 10:00 a.m. local time.,warning issue time
+40,Black Creek,emergency response status,2 shelters open. Water rescues on standby. Evacuation recommended below 10th Avenue.,emergency response status
+40,Black Creek,road closure,Main Street closed between 1st Avenue and 9th Avenue.,road closure
+40,East Branch,river height,14.3 feet at the East Branch gauge and rising,river height
+40,East Branch,warning issue time,Flood warning issued at 10:00 a.m. local time.,warning issue time
+40,East Branch,emergency response status,2 shelters open. Water rescues on standby. Evacuation recommended below 10th Avenue.,emergency response status
+40,East Branch,road closure,Main Street closed between 1st Avenue and 9th Avenue.,road closure
+40,Harbor District,river height,14.0 feet at the Harbor District gauge and rising,river height
+40,Harbor District,warning issue time,Flood warning issued at 10:00 a.m. local time.,warning issue time
+40,Harbor District,emergency response status,2 shelters open. Water rescues on standby. Evacuation recommended below 10th Avenue.,emergency response status
+40,Harbor District,road closure,Main Street closed between 1st Avenue and 9th Avenue.,road closure
+801,Unused Branch,warning issue time,Unused reference warning 1.,warning issue time
+802,Unused Branch,warning issue time,Unused reference warning 2.,warning issue time
+803,Unused Branch,warning issue time,Unused reference warning 3.,warning issue time
+804,Unused Branch,warning issue time,Unused reference warning 4.,warning issue time
+805,Unused Branch,warning issue time,Unused reference warning 5.,warning issue time
+806,Unused Branch,warning issue time,Unused reference warning 6.,warning issue time
+807,Unused Branch,warning issue time,Unused reference warning 7.,warning issue time
+808,Unused Branch,warning issue time,Unused reference warning 8.,warning issue time
+809,Unused Branch,warning issue time,Unused reference warning 9.,warning issue time
+810,Unused Branch,warning issue time,Unused reference warning 10.,warning issue time
+811,Unused Branch,warning issue time,Unused reference warning 11.,warning issue time
+812,Unused Branch,warning issue time,Unused reference warning 12.,warning issue time
+813,Unused Branch,warning issue time,Unused reference warning 13.,warning issue time
+814,Unused Branch,warning issue time,Unused reference warning 14.,warning issue time
+815,Unused Branch,warning issue time,Unused reference warning 15.,warning issue time

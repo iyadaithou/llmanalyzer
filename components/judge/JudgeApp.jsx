@@ -482,6 +482,10 @@ export default function JudgeApp() {
                         <a className="text-[color:var(--color-accent)] underline" href="/samples/judge-model-answers.csv">model answers</a>
                         {" · "}
                         <a className="text-[color:var(--color-accent)] underline" href="/samples/judge-reference.csv">reference</a>
+                        {" · "}
+                        <a className="text-[color:var(--color-accent)] underline" href="/samples/judge-model-answers-large.csv">large model answers</a>
+                        {" · "}
+                        <a className="text-[color:var(--color-accent)] underline" href="/samples/judge-reference-large.csv">large reference</a>
                       </span>
                     </td>
                   </tr>
