@@ -29,7 +29,7 @@ export async function POST(req, { params }) {
     return {
       run_id: id,
       row_index: rowIndex,
-      in_sample: rowIndex < run.sample_size,
+      in_sample: typeof item.in_sample === "boolean" ? item.in_sample : rowIndex < run.sample_size,
       keys: item.keys && typeof item.keys === "object" ? item.keys : {},
       model_answer: item.model_answer ?? "",
       reference_answer: item.reference_answer ?? "",

@@ -9,7 +9,9 @@ import {
   asJudgeModel,
   joinSheets,
   normalizeScores,
+  pickSampleIndexes,
   rowsToRubric,
+  sampleGroup,
   suggestColumn,
   suggestKeys,
 } from "@/lib/judge";
@@ -25,6 +27,8 @@ export default function JudgeApp() {
   const [prompt, setPrompt] = useState(DEFAULT_JUDGE_PROMPT);
   const [scores, setScores] = useState(() => DEFAULT_SCORES.map((row) => ({ ...row })));
   const [sampleSize, setSampleSize] = useState(10);
+  const [sampleDraw, setSampleDraw] = useState(0);
+  const [sampleIndexes, setSampleIndexes] = useState([]);
   const [answerBook, setAnswerBook] = useState(null);
   const [referenceBook, setReferenceBook] = useState(null);
   const [answerSheet, setAnswerSheet] = useState("");
@@ -121,7 +125,16 @@ export default function JudgeApp() {
   }, [answerBook, referenceBook, answerSheet, referenceSheet, keyPairs, answerColumn, referenceColumn, categoryColumn]);
 
   const sampleLimit = Math.max(1, Number(sampleSize) || 10);
-  const preview = savedItems || (joined?.items || []).slice(0, sampleLimit);
+  useEffect(() => {
+    if (!joined?.items?.length || savedItems) return;
+    setSampleIndexes(pickSampleIndexes(joined.items, sampleLimit));
+  }, [joined, sampleLimit, sampleDraw, savedItems]);
+
+  const sampleItems = useMemo(() => {
+    const wanted = new Set(sampleIndexes);
+    return (joined?.items || []).filter((item) => wanted.has(item.row_index));
+  }, [joined, sampleIndexes]);
+  const preview = savedItems || sampleItems;
   const showingSaved = Boolean(savedItems);
 
   async function onPickFile(file, setter) {
@@ -169,7 +182,7 @@ export default function JudgeApp() {
       const config = currentConfig();
       if (!id || !items || config !== lockedConfig) {
         if (!joined?.items?.length) throw new Error("Upload both files and check that at least one row joins.");
-        const created = await createRun(joined.items);
+        const created = await createRun(markSample(joined.items));
         id = created.id;
         items = joined.items;
         setRunId(id);
@@ -233,6 +246,7 @@ export default function JudgeApp() {
         referenceColumn: body.run.reference_column || "",
         categoryColumn: body.run.category_column || "",
         scores: normalizeScores(body.run.score_labels),
+        sampleIndexes: (body.items || []).filter((item) => item.in_sample).map((item) => item.row_index),
       }));
       setName(body.run.name || "");
       setJudgeModel(body.run.judge_model || "");
@@ -246,6 +260,7 @@ export default function JudgeApp() {
       setReferenceColumn(body.run.reference_column || "");
       setCategoryColumn(body.run.category_column || "");
       setScores(normalizeScores(body.run.score_labels));
+      setSampleIndexes((body.items || []).filter((item) => item.in_sample).map((item) => item.row_index));
       setSavedItems(body.items || []);
       setProgress({
         total: body.items?.length || 0,
@@ -272,7 +287,25 @@ export default function JudgeApp() {
       referenceColumn,
       categoryColumn,
       scores: normalizeScores(scores),
+      sampleIndexes: [...sampleIndexes].sort((a, b) => a - b),
     });
+  }
+
+  function markSample(items) {
+    const size = Math.min(sampleLimit, items.length);
+    const valid = sampleIndexes.filter((index) => index >= 0 && index < items.length);
+    const indexes = valid.length === size ? valid : pickSampleIndexes(items, size);
+    const wanted = new Set(indexes);
+    return items.map((item) => ({ ...item, in_sample: wanted.has(item.row_index) }));
+  }
+
+  function redrawSample() {
+    stopRef.current = true;
+    setRunId(null);
+    setLockedConfig("");
+    setSavedItems(null);
+    setProgress(null);
+    setSampleDraw((value) => value + 1);
   }
 
   function resetRun() {
@@ -304,7 +337,9 @@ export default function JudgeApp() {
     URL.revokeObjectURL(link.href);
   }
 
-  const sampleCount = Math.min(joined?.items?.length || savedItems?.length || 0, sampleLimit);
+  const sampleCount = showingSaved
+    ? (savedItems || []).filter((item) => item.in_sample).length
+    : sampleItems.length;
 
   return (
     <div className="h-screen flex flex-col bg-[color:var(--color-bg)]">
@@ -376,17 +411,25 @@ export default function JudgeApp() {
             )}
           </label>
 
-          <label className="block">
+          <div>
             <span className="block text-xs font-medium mb-1.5">Sample size</span>
-            <input
-              type="number"
-              min={1}
-              max={200}
-              className={fieldClass}
-              value={sampleSize}
-              onChange={(e) => setSampleSize(e.target.value)}
-            />
-          </label>
+            <div className="flex gap-2">
+              <input
+                type="number"
+                min={1}
+                max={200}
+                className={fieldClass}
+                value={sampleSize}
+                onChange={(e) => setSampleSize(e.target.value)}
+              />
+              <button type="button" className="btn btn-secondary shrink-0" disabled={!joined?.items?.length} onClick={redrawSample}>
+                New sample
+              </button>
+            </div>
+            <p className="text-[11px] text-[color:var(--color-muted)] mt-1">
+              Drawn at random and spread across question types. The same rows stay in the sample until you click New sample.
+            </p>
+          </div>
 
           <FileSlot label="Model answers" book={answerBook} onFile={(file) => onPickFile(file, setAnswerBook)} />
           <FileSlot label="Reference answers" book={referenceBook} onFile={(file) => onPickFile(file, setReferenceBook)} />
@@ -575,9 +618,9 @@ export default function JudgeApp() {
               </tbody>
             </table>
           </div>
-          {!showingSaved && joined?.items?.length > preview.length && (
+          {!showingSaved && sampleItems.length > 0 && (
             <p className="mt-2 text-xs text-[color:var(--color-muted)]">
-              Showing the first {preview.length} joined rows. Run the rest scores every joined row, not only this sample.
+              Showing the sample of {sampleItems.length}: {sampleCoverage(sampleItems)}. Run the rest scores the other rows as well. These sample rows stay in the export.
             </p>
           )}
         </main>
@@ -736,6 +779,15 @@ function formatScore(item) {
   if (item.label) return item.label;
   if (item.score != null) return String(item.score);
   return "—";
+}
+
+function sampleCoverage(items) {
+  const counts = new Map();
+  for (const item of items) {
+    const label = sampleGroup(item) || "Other";
+    counts.set(label, (counts.get(label) || 0) + 1);
+  }
+  return [...counts.entries()].map(([label, count]) => `${label} ${count}`).join(", ");
 }
 
 function formatKeys(keys) {
