@@ -1,4 +1,5 @@
 import { judgeDb } from "@/lib/judge-db";
+import { normalizeScores } from "@/lib/judge";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -47,6 +48,7 @@ export async function POST(req) {
       answer_column: body.answer_column || null,
       reference_column: body.reference_column || null,
       category_column: body.category_column || null,
+      score_labels: normalizeScores(body.score_labels),
     })
     .select()
     .single();

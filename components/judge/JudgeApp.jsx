@@ -5,8 +5,10 @@ import Link from "next/link";
 import { Download, Play, Scale, Square } from "lucide-react";
 import {
   DEFAULT_JUDGE_PROMPT,
+  DEFAULT_SCORES,
   asJudgeModel,
   joinSheets,
+  normalizeScores,
   rowsToRubric,
   suggestColumn,
   suggestKeys,
@@ -21,6 +23,7 @@ export default function JudgeApp() {
   const [name, setName] = useState("");
   const [judgeModel, setJudgeModel] = useState("");
   const [prompt, setPrompt] = useState(DEFAULT_JUDGE_PROMPT);
+  const [scores, setScores] = useState(() => DEFAULT_SCORES.map((row) => ({ ...row })));
   const [sampleSize, setSampleSize] = useState(10);
   const [answerBook, setAnswerBook] = useState(null);
   const [referenceBook, setReferenceBook] = useState(null);
@@ -206,6 +209,7 @@ export default function JudgeApp() {
       answer_column: answerColumn,
       reference_column: referenceColumn,
       category_column: categoryColumn || null,
+      score_labels: normalizeScores(scores),
     });
     for (let i = 0; i < items.length; i += 200) {
       await postJson(`/api/judge/runs/${runBody.run.id}/items`, { items: items.slice(i, i + 200) });
@@ -228,6 +232,7 @@ export default function JudgeApp() {
         answerColumn: body.run.answer_column || "",
         referenceColumn: body.run.reference_column || "",
         categoryColumn: body.run.category_column || "",
+        scores: normalizeScores(body.run.score_labels),
       }));
       setName(body.run.name || "");
       setJudgeModel(body.run.judge_model || "");
@@ -240,6 +245,7 @@ export default function JudgeApp() {
       setAnswerColumn(body.run.answer_column || "");
       setReferenceColumn(body.run.reference_column || "");
       setCategoryColumn(body.run.category_column || "");
+      setScores(normalizeScores(body.run.score_labels));
       setSavedItems(body.items || []);
       setProgress({
         total: body.items?.length || 0,
@@ -265,6 +271,7 @@ export default function JudgeApp() {
       answerColumn,
       referenceColumn,
       categoryColumn,
+      scores: normalizeScores(scores),
     });
   }
 
@@ -276,6 +283,7 @@ export default function JudgeApp() {
     setProgress(null);
     setName("");
     setPrompt(DEFAULT_JUDGE_PROMPT);
+    setScores(DEFAULT_SCORES.map((row) => ({ ...row })));
     setRubricTouched(false);
     setError("");
   }
@@ -349,6 +357,8 @@ export default function JudgeApp() {
             <p className="text-[11px] text-[color:var(--color-muted)] mt-1">Web search is off. The judge only sees the two sheets.</p>
           </label>
 
+          <ScoreList scores={scores} onChange={setScores} />
+
           <label className="block">
             <span className="block text-xs font-medium mb-1.5">Judge prompt</span>
             <textarea
@@ -357,8 +367,13 @@ export default function JudgeApp() {
               onChange={(e) => setPrompt(e.target.value)}
             />
             <p className="text-[11px] text-[color:var(--color-muted)] mt-1">
-              Keep {"{{answer}}"}, {"{{reference}}"}, {"{{category}}"}, {"{{keys}}"}, and {"{{rubric}}"}.
+              Keep {"{{answer}}"}, {"{{reference}}"}, {"{{category}}"}, {"{{keys}}"}, {"{{rubric}}"}, and {"{{scores}}"}. The score list above is inserted at {"{{scores}}"}.
             </p>
+            {!prompt.includes("{{scores}}") && (
+              <p className="text-[11px] text-[color:var(--color-danger)] mt-1">
+                This prompt does not use the score list. Add {"{{scores}}"} where the judge should read it, or start a new run.
+              </p>
+            )}
           </label>
 
           <label className="block">
@@ -552,8 +567,7 @@ export default function JudgeApp() {
                     <td className="px-3 py-2 border-b border-[color:var(--color-border)] max-w-xs" title={item.model_answer}>{clip(item.model_answer)}</td>
                     <td className="px-3 py-2 border-b border-[color:var(--color-border)] max-w-xs" title={item.reference_answer}>{clip(item.reference_answer)}</td>
                     <td className="px-3 py-2 border-b border-[color:var(--color-border)] whitespace-nowrap">
-                      {item.error ? <span className="text-[color:var(--color-danger)]">failed</span> : item.label || (item.score ?? "—")}
-                      {item.score != null && item.label ? ` (${item.score})` : ""}
+                      {item.error ? <span className="text-[color:var(--color-danger)]">failed</span> : formatScore(item)}
                     </td>
                     <td className="px-3 py-2 border-b border-[color:var(--color-border)] max-w-sm" title={item.reason || item.error}>{clip(item.reason || item.error || "")}</td>
                   </tr>
@@ -576,6 +590,77 @@ export default function JudgeApp() {
     const body = await response.json().catch(() => ({}));
     if (response.ok) setRuns(body.runs || []);
   }
+}
+
+function ScoreList({ scores, onChange }) {
+  const duplicate = scores.some((row, index) => scores.some((other, otherIndex) => (
+    otherIndex !== index && (String(other.score) === String(row.score) || other.label.trim().toLowerCase() === row.label.trim().toLowerCase())
+  )));
+
+  function update(index, field, value) {
+    onChange(scores.map((row, i) => (i === index ? { ...row, [field]: value } : row)));
+  }
+
+  return (
+    <div className="space-y-2">
+      <div>
+        <div className="text-xs font-medium">Scores</div>
+        <p className="text-[11px] text-[color:var(--color-muted)] mt-1">
+          The judge picks one. The number is written on every row so the results can be counted.
+        </p>
+      </div>
+      {scores.map((row, index) => (
+        <div key={index} className="rounded-md border border-[color:var(--color-border)] bg-[color:var(--color-panel-2)] p-2 space-y-2">
+          <div className="flex gap-2">
+            <label className="w-16 shrink-0">
+              <span className="block text-[11px] text-[color:var(--color-muted)] mb-1">Number</span>
+              <input
+                type="number"
+                className={fieldClass}
+                value={row.score}
+                onChange={(e) => update(index, "score", e.target.value)}
+              />
+            </label>
+            <label className="min-w-0 flex-1">
+              <span className="block text-[11px] text-[color:var(--color-muted)] mb-1">Name</span>
+              <input
+                className={fieldClass}
+                value={row.label}
+                placeholder="correct"
+                onChange={(e) => update(index, "label", e.target.value)}
+              />
+            </label>
+          </div>
+          <label className="block">
+            <span className="block text-[11px] text-[color:var(--color-muted)] mb-1">What it means</span>
+            <input
+              className={fieldClass}
+              value={row.meaning}
+              placeholder="When the judge should choose this"
+              onChange={(e) => update(index, "meaning", e.target.value)}
+            />
+          </label>
+          {scores.length > 1 && (
+            <button type="button" className="btn btn-ghost" onClick={() => onChange(scores.filter((_, i) => i !== index))}>
+              Remove
+            </button>
+          )}
+        </div>
+      ))}
+      {duplicate && (
+        <p className="text-[11px] text-[color:var(--color-danger)]">
+          Two scores share a number or a name. Counting those rows will mix them together.
+        </p>
+      )}
+      <button
+        type="button"
+        className="btn btn-secondary"
+        onClick={() => onChange([...scores, { score: nextScoreNumber(scores), label: "", meaning: "" }])}
+      >
+        Add a score
+      </button>
+    </div>
+  );
 }
 
 function FileSlot({ label, book, onFile }) {
@@ -639,6 +724,18 @@ function preferSheet(names, wanted) {
 
 function replacePair(pairs, index, side, value) {
   return pairs.map((pair, i) => (i === index ? { ...pair, [side]: value } : pair));
+}
+
+function nextScoreNumber(scores) {
+  const numbers = scores.map((row) => Number(row.score)).filter((value) => Number.isFinite(value));
+  return (numbers.length ? Math.max(...numbers) : 0) + 1;
+}
+
+function formatScore(item) {
+  if (item.score != null && item.label) return `${item.score} ${item.label}`;
+  if (item.label) return item.label;
+  if (item.score != null) return String(item.score);
+  return "—";
 }
 
 function formatKeys(keys) {

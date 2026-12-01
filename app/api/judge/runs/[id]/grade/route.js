@@ -1,4 +1,4 @@
-import { fillJudgePrompt, parseJudgeVerdict } from "@/lib/judge";
+import { canonicalizeVerdict, fillJudgePrompt, parseJudgeVerdict } from "@/lib/judge";
 import { judgeDb } from "@/lib/judge-db";
 import { openRouterComplete } from "@/lib/openrouter";
 
@@ -45,6 +45,7 @@ async function gradeItem(run, item) {
     reference_answer: item.reference_answer,
     model_answer: item.model_answer,
     rubric: run.rubric_text || "",
+    scores: run.score_labels,
   });
   const result = await openRouterComplete({
     model: run.judge_model,
@@ -54,7 +55,7 @@ async function gradeItem(run, item) {
   if (!result.ok) {
     return { score: null, label: null, reason: null, raw_response: null, error: result.error, judged_at: judgedAt };
   }
-  const parsed = parseJudgeVerdict(result.content);
+  const parsed = canonicalizeVerdict(parseJudgeVerdict(result.content), run.score_labels);
   if (parsed.error) {
     return {
       score: null,
