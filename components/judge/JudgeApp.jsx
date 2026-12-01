@@ -7,6 +7,7 @@ import {
   DEFAULT_JUDGE_PROMPT,
   DEFAULT_SCORES,
   asJudgeModel,
+  displayItems,
   joinSheets,
   normalizeScores,
   pickSampleIndexes,
@@ -134,7 +135,7 @@ export default function JudgeApp() {
     const wanted = new Set(sampleIndexes);
     return (joined?.items || []).filter((item) => wanted.has(item.row_index));
   }, [joined, sampleIndexes]);
-  const preview = savedItems || sampleItems;
+  const preview = savedItems ? displayItems(savedItems) : sampleItems;
   const showingSaved = Boolean(savedItems);
 
   async function onPickFile(file, setter) {
@@ -182,9 +183,10 @@ export default function JudgeApp() {
       const config = currentConfig();
       if (!id || !items || config !== lockedConfig) {
         if (!joined?.items?.length) throw new Error("Upload both files and check that at least one row joins.");
-        const created = await createRun(markSample(joined.items));
+        const marked = markSample(joined.items);
+        const created = await createRun(marked);
         id = created.id;
-        items = joined.items;
+        items = marked;
         setRunId(id);
         setLockedConfig(config);
         setSavedItems(items);
@@ -621,6 +623,16 @@ export default function JudgeApp() {
           {!showingSaved && sampleItems.length > 0 && (
             <p className="mt-2 text-xs text-[color:var(--color-muted)]">
               Showing the sample of {sampleItems.length}: {sampleCoverage(sampleItems)}. Run the rest scores the other rows as well. These sample rows stay in the export.
+            </p>
+          )}
+          {showingSaved && preview.length < savedItems.length && (
+            <p className="mt-2 text-xs text-[color:var(--color-muted)]">
+              Showing the {preview.length} sample rows. They stay at the top after you run the rest. The number is the original row in the file.
+            </p>
+          )}
+          {showingSaved && preview.length === savedItems.length && savedItems.some((item) => item.in_sample) && (
+            <p className="mt-2 text-xs text-[color:var(--color-muted)]">
+              Sample rows are listed first. The number is the original row in the file.
             </p>
           )}
         </main>
